@@ -26,7 +26,7 @@ PROVIDERS = {
     "groq":       dict(base_url="https://api.groq.com/openai/v1",
                        key="GROQ_API_KEY", model="llama-3.3-70b-versatile"),
     "gemini":     dict(base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-                       key="GEMINI_API_KEY", model="gemini-2.5-flash"),
+                       key="GEMINI_API_KEY", model="gemini-3.8-flash"),
     "openrouter": dict(base_url="https://openrouter.ai/api/v1",
                        key="OPENROUTER_API_KEY", model="meta-llama/llama-3.3-70b-instruct:free"),
 }
