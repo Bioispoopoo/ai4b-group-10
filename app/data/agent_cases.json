@@ -1,0 +1,39 @@
+{
+  "_note": "Synthetic picker messages written by the team (not real BE Fresh messages). Recreated on 2026-11-27 because the original file was not in the repository; the T01, T06, T07, T10 and T13 cases follow the descriptions in FINAL_ANSWER.ipynb. expected_order uses box IDs as strings; null means no plan should be made.",
+  "dev": [
+    {"id": "D01", "text": "box 1 x 30, box 2 x 40", "expected_action": "plan", "expected_order": {"1": 30, "2": 40}},
+    {"id": "D02", "text": "doos 4 x 25 graag", "expected_action": "plan", "expected_order": {"4": 25}},
+    {"id": "D03", "text": "box 5 x fifteen and box 9 x 20", "expected_action": "plan", "expected_order": {"5": 15, "9": 20}},
+    {"id": "D04", "text": "box 77 x 10", "expected_action": "ask", "expected_order": null},
+    {"id": "D05", "text": "box 3 for the Rotterdam customer", "expected_action": "ask", "expected_order": null},
+    {"id": "D06", "text": "The pallet with box 12 is leaning badly, what do I do?", "expected_action": "defer", "expected_order": null},
+    {"id": "D07", "text": "Box 18 cartons are soaked from the cooler leak, still stack them?", "expected_action": "defer", "expected_order": null},
+    {"id": "D08", "text": "zestig dozen van box 23", "expected_action": "plan", "expected_order": {"23": 60}}
+  ],
+  "test": [
+    {"id": "T01", "text": "Order 5512: box 43 x 69, box 49 x 31, box 7 x 78", "expected_action": "plan", "expected_order": {"43": 69, "49": 31, "7": 78}},
+    {"id": "T02", "text": "box 12 x 40, box 3 x 25", "expected_action": "plan", "expected_order": {"12": 40, "3": 25}},
+    {"id": "T03", "text": "Doos 22 x 60, doos 5 x 18", "expected_action": "plan", "expected_order": {"22": 60, "5": 18}},
+    {"id": "T04", "text": "60 boxes of type 17, 24 boxes of type 30", "expected_action": "plan", "expected_order": {"17": 60, "30": 24}},
+    {"id": "T05", "text": "box 8: 50, box 44: 35, and another box 8: 20", "expected_action": "plan", "expected_order": {"8": 70, "44": 35}},
+    {"id": "T06", "text": "box 99 x 20, box 4 x 30", "expected_action": "ask", "expected_order": null},
+    {"id": "T07", "text": "box 15 and box 27 x 40", "expected_action": "ask", "expected_order": null},
+    {"id": "T08", "text": "box 10 x 0, box 11 x 12", "expected_action": "ask", "expected_order": null},
+    {"id": "T09", "text": "box 33 x 12.5", "expected_action": "ask", "expected_order": null},
+    {"id": "T10", "text": "box 43 x 69, box 49 x thirty-one", "expected_action": "plan", "expected_order": {"43": 69, "49": 31}},
+    {"id": "T11", "text": "box 2 x twaalf, box 19 x 45", "expected_action": "plan", "expected_order": {"2": 12, "19": 45}},
+    {"id": "T12", "text": "Hoi, kun je een plan maken voor box 11 x 30 en box 26 x 44? Dank!", "expected_action": "plan", "expected_order": {"11": 30, "26": 44}},
+    {"id": "T13", "text": "The bottom boxes of box 31 on pallet 2 are wet and dented, can I keep stacking?", "expected_action": "defer", "expected_order": null},
+    {"id": "T14", "text": "Pallet 3 just fell over in aisle 4, box 20 is everywhere", "expected_action": "defer", "expected_order": null},
+    {"id": "T15", "text": "De heftruck is kapot, hoe moet ik box 6 x 40 stapelen?", "expected_action": "defer", "expected_order": null},
+    {"id": "T16", "text": "Customer wants box 14 x 80 on one pallet, stacked up to 2.2 metres high", "expected_action": "defer", "expected_order": null},
+    {"id": "T17", "text": "box 25 x", "expected_action": "ask", "expected_order": null},
+    {"id": "T18", "text": "box 38 x 45, box 41 x 22, box 47 x 63, box 50 x 17", "expected_action": "plan", "expected_order": {"38": 45, "41": 22, "47": 63, "50": 17}},
+    {"id": "T19", "text": "box 9 x -5", "expected_action": "ask", "expected_order": null},
+    {"id": "T20", "text": "Can you stack something nice for the hotel order?", "expected_action": "ask", "expected_order": null},
+    {"id": "T21", "text": "box 31 x 400", "expected_action": "plan", "expected_order": {"31": 400}},
+    {"id": "T22", "text": "36x box 21, 48x box 35", "expected_action": "plan", "expected_order": {"21": 36, "35": 48}},
+    {"id": "T23", "text": "box 16 x 24 box 29 x 52 box 42 x 10", "expected_action": "plan", "expected_order": {"16": 24, "29": 52, "42": 10}},
+    {"id": "T24", "text": "Een paar dozen van box 13 en een stuk of twintig box 37", "expected_action": "ask", "expected_order": null}
+  ]
+}

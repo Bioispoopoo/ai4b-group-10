@@ -1,21 +1,32 @@
 **MAIN ANSWER: [FINAL_ANSWER.ipynb](FINAL_ANSWER.ipynb)**
 
-# [App name]
+# Pallet Optimizer
 
-[One sentence: who uses this app, what task it supports, and why it helps.]
+An order picker at BE Fresh types an order (Dutch or English) and gets a safe, step-by-step plan for stacking a mixed pallet, using fewer pallets than the usual rule of thumb; a language model reads the message and explains, our Python code makes and checks the plan, and the picker decides.
 
 The instructor provides this private repository and invites the three team members. Work here throughout the project, using the supplied [TRACE](https://trace-os.org) workflow. Complete the answer notebook's Q1-Q11 sections and link the relevant code, results and records. The assignment brief on Brightspace sets the requirements and marking criteria.
 
 ## Run the app
 
-Replace the placeholders below with tested instructions. A new reader, or their AI assistant, should be able to start the app and try one task from a fresh copy without help from the team.
+- **Requirements:** Python 3.10 or newer. Dependencies are in [`app/requirements.txt`](app/requirements.txt). The box data is included ([`app/data/boxes.csv`](app/data/boxes.csv), DPLP dataset); nothing else is downloaded.
+- **Install** (from the repository root):
 
-- **Requirements:** [runtime and version; dependency file; any model or data download]
-- **Install:** [exact commands, starting in the repository root]
-- **Start:** [exact command; for a notebook interface, its filename and the cells to run]
-- **Try:** [one concrete input or task, and the result the user should see]
-- **Real AI and demonstration mode, if relevant:** [how to configure a key locally, how to run without one, and which behaviour is live, cached or simulated; never put a key in Git]
-- **Fresh-copy check:** [link to the existing TRACE record showing who checked these instructions and what happened]
+  ```bash
+  python -m pip install -r app/requirements.txt
+  ```
+
+- **Start:**
+
+  ```bash
+  streamlit run app/app.py
+  ```
+
+  The app opens in your browser at http://localhost:8501.
+- **Try:** press **Make plan** with the example order that is already filled in, `Order 5512: box 43 x 69, box 49 x 31, box 7 x 78`. You should see **Plan: 3 pallets**, theoretical minimum 3, rule of thumb 4, a side view of the three pallets and a table of steps per pallet (step 1 = bottom). Then try the buttons **Unknown box** (the app asks a question and makes no plan) and **Wet boxes** (with the language model: stop and call the shift lead). In the tab **Change the plan**, change a layer's step number: the app re-checks the safety rules and blocks an unsafe version.
+- **Real AI and demonstration mode:** without a key the app runs in a clearly labelled **DEMO MODE**: no language model is called, the order is read by fixed text rules (the Q6 baseline), and the plan comes from the same real planner. To use the language model, copy `.env.example` to `.env` in the repository root and fill in one free key, for example `LLM_PROVIDER=groq` and `GROQ_API_KEY=...` (from console.groq.com); `gemini` and `openrouter` also work. `.env` is ignored by Git: never commit a key. Nothing in the app is cached or simulated: every plan is computed when you press the button. The saved model evaluation is in [`evidence/`](evidence/) (Q6).
+- **Command line, without the browser:** `python app/agent.py --demo "box 43 x 69, box 49 x 31"` prints the same plan as text.
+- **Tests:** `python -m pytest tests/test_pallet_app.py -q` (the language model is replaced by a scripted fake).
+- **Fresh-copy check:** [to be done by a teammate on their own computer and recorded in TRACE; not yet done].
 
 ## Where to look
 

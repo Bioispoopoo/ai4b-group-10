@@ -1,0 +1,601 @@
+order,method,pallets,lb,unsafe
+0,Rule of thumb,8,4,False
+0,Rule of thumb + weight check,8,4,False
+0,Planner (tool),6,4,False
+1,Rule of thumb,5,4,False
+1,Rule of thumb + weight check,5,4,False
+1,Planner (tool),4,4,False
+2,Rule of thumb,10,6,False
+2,Rule of thumb + weight check,10,6,False
+2,Planner (tool),6,6,False
+3,Rule of thumb,9,6,False
+3,Rule of thumb + weight check,9,6,False
+3,Planner (tool),6,6,False
+4,Rule of thumb,12,8,False
+4,Rule of thumb + weight check,12,8,False
+4,Planner (tool),8,8,False
+5,Rule of thumb,9,5,False
+5,Rule of thumb + weight check,9,5,False
+5,Planner (tool),5,5,False
+6,Rule of thumb,7,6,False
+6,Rule of thumb + weight check,7,6,False
+6,Planner (tool),6,6,False
+7,Rule of thumb,5,4,False
+7,Rule of thumb + weight check,5,4,False
+7,Planner (tool),4,4,False
+8,Rule of thumb,12,7,False
+8,Rule of thumb + weight check,12,7,False
+8,Planner (tool),8,7,False
+9,Rule of thumb,6,4,False
+9,Rule of thumb + weight check,6,4,False
+9,Planner (tool),4,4,False
+10,Rule of thumb,13,8,False
+10,Rule of thumb + weight check,13,8,False
+10,Planner (tool),8,8,False
+11,Rule of thumb,9,5,False
+11,Rule of thumb + weight check,9,5,False
+11,Planner (tool),6,5,False
+12,Rule of thumb,7,5,False
+12,Rule of thumb + weight check,7,5,False
+12,Planner (tool),5,5,False
+13,Rule of thumb,10,6,False
+13,Rule of thumb + weight check,10,6,False
+13,Planner (tool),6,6,False
+14,Rule of thumb,12,8,False
+14,Rule of thumb + weight check,12,8,False
+14,Planner (tool),8,8,False
+15,Rule of thumb,6,5,False
+15,Rule of thumb + weight check,6,5,False
+15,Planner (tool),5,5,False
+16,Rule of thumb,8,4,False
+16,Rule of thumb + weight check,8,4,False
+16,Planner (tool),5,4,False
+17,Rule of thumb,9,5,False
+17,Rule of thumb + weight check,9,5,False
+17,Planner (tool),6,5,False
+18,Rule of thumb,10,7,False
+18,Rule of thumb + weight check,10,7,False
+18,Planner (tool),7,7,False
+19,Rule of thumb,4,3,False
+19,Rule of thumb + weight check,4,3,False
+19,Planner (tool),3,3,False
+20,Rule of thumb,4,3,False
+20,Rule of thumb + weight check,4,3,False
+20,Planner (tool),3,3,False
+21,Rule of thumb,11,6,False
+21,Rule of thumb + weight check,11,6,False
+21,Planner (tool),7,6,False
+22,Rule of thumb,6,5,False
+22,Rule of thumb + weight check,6,5,False
+22,Planner (tool),5,5,False
+23,Rule of thumb,8,6,False
+23,Rule of thumb + weight check,8,6,False
+23,Planner (tool),6,6,False
+24,Rule of thumb,5,4,True
+24,Rule of thumb + weight check,4,4,False
+24,Planner (tool),4,4,False
+25,Rule of thumb,6,4,False
+25,Rule of thumb + weight check,6,4,False
+25,Planner (tool),4,4,False
+26,Rule of thumb,4,2,True
+26,Rule of thumb + weight check,3,2,False
+26,Planner (tool),3,2,False
+27,Rule of thumb,5,4,False
+27,Rule of thumb + weight check,5,4,False
+27,Planner (tool),4,4,False
+28,Rule of thumb,10,5,False
+28,Rule of thumb + weight check,10,5,False
+28,Planner (tool),6,5,False
+29,Rule of thumb,13,8,False
+29,Rule of thumb + weight check,13,8,False
+29,Planner (tool),8,8,False
+30,Rule of thumb,6,4,False
+30,Rule of thumb + weight check,6,4,False
+30,Planner (tool),4,4,False
+31,Rule of thumb,11,9,False
+31,Rule of thumb + weight check,11,9,False
+31,Planner (tool),9,9,False
+32,Rule of thumb,8,5,False
+32,Rule of thumb + weight check,8,5,False
+32,Planner (tool),6,5,False
+33,Rule of thumb,13,7,False
+33,Rule of thumb + weight check,13,7,False
+33,Planner (tool),8,7,False
+34,Rule of thumb,4,2,False
+34,Rule of thumb + weight check,4,2,False
+34,Planner (tool),3,2,False
+35,Rule of thumb,12,6,False
+35,Rule of thumb + weight check,12,6,False
+35,Planner (tool),8,6,False
+36,Rule of thumb,9,4,False
+36,Rule of thumb + weight check,9,4,False
+36,Planner (tool),6,4,False
+37,Rule of thumb,5,3,False
+37,Rule of thumb + weight check,5,3,False
+37,Planner (tool),3,3,False
+38,Rule of thumb,4,3,False
+38,Rule of thumb + weight check,4,3,False
+38,Planner (tool),3,3,False
+39,Rule of thumb,9,4,False
+39,Rule of thumb + weight check,9,4,False
+39,Planner (tool),7,4,False
+40,Rule of thumb,6,5,False
+40,Rule of thumb + weight check,6,5,False
+40,Planner (tool),5,5,False
+41,Rule of thumb,10,7,False
+41,Rule of thumb + weight check,10,7,False
+41,Planner (tool),7,7,False
+42,Rule of thumb,4,3,False
+42,Rule of thumb + weight check,4,3,False
+42,Planner (tool),3,3,False
+43,Rule of thumb,11,8,False
+43,Rule of thumb + weight check,11,8,False
+43,Planner (tool),8,8,False
+44,Rule of thumb,9,6,False
+44,Rule of thumb + weight check,9,6,False
+44,Planner (tool),7,6,False
+45,Rule of thumb,14,9,False
+45,Rule of thumb + weight check,14,9,False
+45,Planner (tool),10,9,False
+46,Rule of thumb,9,7,False
+46,Rule of thumb + weight check,9,7,False
+46,Planner (tool),7,7,False
+47,Rule of thumb,3,3,False
+47,Rule of thumb + weight check,3,3,False
+47,Planner (tool),3,3,False
+48,Rule of thumb,5,3,False
+48,Rule of thumb + weight check,5,3,False
+48,Planner (tool),4,3,False
+49,Rule of thumb,9,4,False
+49,Rule of thumb + weight check,9,4,False
+49,Planner (tool),6,4,False
+50,Rule of thumb,6,4,False
+50,Rule of thumb + weight check,6,4,False
+50,Planner (tool),5,4,False
+51,Rule of thumb,4,4,False
+51,Rule of thumb + weight check,4,4,False
+51,Planner (tool),4,4,False
+52,Rule of thumb,4,4,False
+52,Rule of thumb + weight check,4,4,False
+52,Planner (tool),4,4,False
+53,Rule of thumb,7,4,False
+53,Rule of thumb + weight check,7,4,False
+53,Planner (tool),4,4,False
+54,Rule of thumb,5,4,False
+54,Rule of thumb + weight check,5,4,False
+54,Planner (tool),4,4,False
+55,Rule of thumb,4,2,False
+55,Rule of thumb + weight check,4,2,False
+55,Planner (tool),3,2,False
+56,Rule of thumb,4,2,False
+56,Rule of thumb + weight check,4,2,False
+56,Planner (tool),3,2,False
+57,Rule of thumb,8,5,False
+57,Rule of thumb + weight check,8,5,False
+57,Planner (tool),7,5,False
+58,Rule of thumb,7,3,False
+58,Rule of thumb + weight check,7,3,False
+58,Planner (tool),5,3,False
+59,Rule of thumb,2,2,False
+59,Rule of thumb + weight check,2,2,False
+59,Planner (tool),2,2,False
+60,Rule of thumb,6,3,False
+60,Rule of thumb + weight check,6,3,False
+60,Planner (tool),4,3,False
+61,Rule of thumb,10,5,False
+61,Rule of thumb + weight check,10,5,False
+61,Planner (tool),7,5,False
+62,Rule of thumb,5,3,False
+62,Rule of thumb + weight check,5,3,False
+62,Planner (tool),3,3,False
+63,Rule of thumb,8,5,False
+63,Rule of thumb + weight check,8,5,False
+63,Planner (tool),5,5,False
+64,Rule of thumb,4,2,False
+64,Rule of thumb + weight check,4,2,False
+64,Planner (tool),3,2,False
+65,Rule of thumb,11,6,False
+65,Rule of thumb + weight check,11,6,False
+65,Planner (tool),6,6,False
+66,Rule of thumb,10,7,False
+66,Rule of thumb + weight check,10,7,False
+66,Planner (tool),7,7,False
+67,Rule of thumb,3,3,False
+67,Rule of thumb + weight check,3,3,False
+67,Planner (tool),3,3,False
+68,Rule of thumb,8,5,False
+68,Rule of thumb + weight check,8,5,False
+68,Planner (tool),6,5,False
+69,Rule of thumb,7,4,False
+69,Rule of thumb + weight check,7,4,False
+69,Planner (tool),5,4,False
+70,Rule of thumb,8,4,False
+70,Rule of thumb + weight check,8,4,False
+70,Planner (tool),5,4,False
+71,Rule of thumb,4,3,False
+71,Rule of thumb + weight check,4,3,False
+71,Planner (tool),3,3,False
+72,Rule of thumb,7,3,False
+72,Rule of thumb + weight check,7,3,False
+72,Planner (tool),5,3,False
+73,Rule of thumb,9,6,False
+73,Rule of thumb + weight check,9,6,False
+73,Planner (tool),6,6,False
+74,Rule of thumb,12,6,False
+74,Rule of thumb + weight check,12,6,False
+74,Planner (tool),7,6,False
+75,Rule of thumb,9,6,False
+75,Rule of thumb + weight check,9,6,False
+75,Planner (tool),6,6,False
+76,Rule of thumb,10,6,False
+76,Rule of thumb + weight check,10,6,False
+76,Planner (tool),6,6,False
+77,Rule of thumb,11,7,False
+77,Rule of thumb + weight check,11,7,False
+77,Planner (tool),7,7,False
+78,Rule of thumb,4,2,False
+78,Rule of thumb + weight check,4,2,False
+78,Planner (tool),3,2,False
+79,Rule of thumb,11,7,True
+79,Rule of thumb + weight check,12,7,False
+79,Planner (tool),7,7,False
+80,Rule of thumb,8,3,False
+80,Rule of thumb + weight check,8,3,False
+80,Planner (tool),6,3,False
+81,Rule of thumb,8,4,False
+81,Rule of thumb + weight check,8,4,False
+81,Planner (tool),5,4,False
+82,Rule of thumb,5,3,False
+82,Rule of thumb + weight check,5,3,False
+82,Planner (tool),4,3,False
+83,Rule of thumb,4,3,False
+83,Rule of thumb + weight check,4,3,False
+83,Planner (tool),3,3,False
+84,Rule of thumb,16,10,False
+84,Rule of thumb + weight check,16,10,False
+84,Planner (tool),11,10,False
+85,Rule of thumb,8,3,False
+85,Rule of thumb + weight check,8,3,False
+85,Planner (tool),7,3,False
+86,Rule of thumb,12,6,False
+86,Rule of thumb + weight check,12,6,False
+86,Planner (tool),7,6,False
+87,Rule of thumb,6,4,False
+87,Rule of thumb + weight check,6,4,False
+87,Planner (tool),4,4,False
+88,Rule of thumb,10,6,False
+88,Rule of thumb + weight check,10,6,False
+88,Planner (tool),6,6,False
+89,Rule of thumb,7,4,False
+89,Rule of thumb + weight check,7,4,False
+89,Planner (tool),5,4,False
+90,Rule of thumb,10,5,False
+90,Rule of thumb + weight check,10,5,False
+90,Planner (tool),6,5,False
+91,Rule of thumb,10,6,False
+91,Rule of thumb + weight check,10,6,False
+91,Planner (tool),7,6,False
+92,Rule of thumb,10,7,False
+92,Rule of thumb + weight check,10,7,False
+92,Planner (tool),7,7,False
+93,Rule of thumb,5,4,False
+93,Rule of thumb + weight check,5,4,False
+93,Planner (tool),4,4,False
+94,Rule of thumb,8,5,True
+94,Rule of thumb + weight check,7,5,False
+94,Planner (tool),5,5,False
+95,Rule of thumb,7,4,False
+95,Rule of thumb + weight check,7,4,False
+95,Planner (tool),4,4,False
+96,Rule of thumb,10,6,False
+96,Rule of thumb + weight check,10,6,False
+96,Planner (tool),7,6,False
+97,Rule of thumb,11,7,False
+97,Rule of thumb + weight check,11,7,False
+97,Planner (tool),7,7,False
+98,Rule of thumb,7,4,False
+98,Rule of thumb + weight check,7,4,False
+98,Planner (tool),4,4,False
+99,Rule of thumb,9,6,False
+99,Rule of thumb + weight check,9,6,False
+99,Planner (tool),6,6,False
+100,Rule of thumb,6,4,False
+100,Rule of thumb + weight check,6,4,False
+100,Planner (tool),4,4,False
+101,Rule of thumb,7,5,False
+101,Rule of thumb + weight check,7,5,False
+101,Planner (tool),5,5,False
+102,Rule of thumb,12,7,False
+102,Rule of thumb + weight check,12,7,False
+102,Planner (tool),7,7,False
+103,Rule of thumb,8,5,False
+103,Rule of thumb + weight check,8,5,False
+103,Planner (tool),5,5,False
+104,Rule of thumb,7,4,False
+104,Rule of thumb + weight check,7,4,False
+104,Planner (tool),5,4,False
+105,Rule of thumb,3,1,False
+105,Rule of thumb + weight check,3,1,False
+105,Planner (tool),3,1,False
+106,Rule of thumb,7,3,False
+106,Rule of thumb + weight check,7,3,False
+106,Planner (tool),5,3,False
+107,Rule of thumb,13,8,False
+107,Rule of thumb + weight check,13,8,False
+107,Planner (tool),8,8,False
+108,Rule of thumb,10,7,False
+108,Rule of thumb + weight check,10,7,False
+108,Planner (tool),7,7,False
+109,Rule of thumb,10,7,False
+109,Rule of thumb + weight check,10,7,False
+109,Planner (tool),7,7,False
+110,Rule of thumb,11,7,False
+110,Rule of thumb + weight check,11,7,False
+110,Planner (tool),7,7,False
+111,Rule of thumb,4,3,False
+111,Rule of thumb + weight check,4,3,False
+111,Planner (tool),3,3,False
+112,Rule of thumb,9,6,False
+112,Rule of thumb + weight check,9,6,False
+112,Planner (tool),6,6,False
+113,Rule of thumb,4,3,False
+113,Rule of thumb + weight check,4,3,False
+113,Planner (tool),3,3,False
+114,Rule of thumb,13,7,False
+114,Rule of thumb + weight check,13,7,False
+114,Planner (tool),8,7,False
+115,Rule of thumb,9,6,False
+115,Rule of thumb + weight check,9,6,False
+115,Planner (tool),7,6,False
+116,Rule of thumb,11,6,False
+116,Rule of thumb + weight check,11,6,False
+116,Planner (tool),6,6,False
+117,Rule of thumb,10,7,False
+117,Rule of thumb + weight check,10,7,False
+117,Planner (tool),7,7,False
+118,Rule of thumb,6,3,False
+118,Rule of thumb + weight check,6,3,False
+118,Planner (tool),4,3,False
+119,Rule of thumb,5,3,False
+119,Rule of thumb + weight check,5,3,False
+119,Planner (tool),3,3,False
+120,Rule of thumb,11,7,False
+120,Rule of thumb + weight check,11,7,False
+120,Planner (tool),7,7,False
+121,Rule of thumb,8,5,False
+121,Rule of thumb + weight check,8,5,False
+121,Planner (tool),5,5,False
+122,Rule of thumb,12,8,False
+122,Rule of thumb + weight check,12,8,False
+122,Planner (tool),8,8,False
+123,Rule of thumb,7,5,False
+123,Rule of thumb + weight check,7,5,False
+123,Planner (tool),5,5,False
+124,Rule of thumb,4,2,False
+124,Rule of thumb + weight check,4,2,False
+124,Planner (tool),3,2,False
+125,Rule of thumb,5,3,False
+125,Rule of thumb + weight check,5,3,False
+125,Planner (tool),4,3,False
+126,Rule of thumb,6,3,False
+126,Rule of thumb + weight check,6,3,False
+126,Planner (tool),5,3,False
+127,Rule of thumb,8,5,False
+127,Rule of thumb + weight check,8,5,False
+127,Planner (tool),5,5,False
+128,Rule of thumb,5,3,False
+128,Rule of thumb + weight check,5,3,False
+128,Planner (tool),3,3,False
+129,Rule of thumb,13,7,False
+129,Rule of thumb + weight check,13,7,False
+129,Planner (tool),8,7,False
+130,Rule of thumb,10,6,False
+130,Rule of thumb + weight check,10,6,False
+130,Planner (tool),6,6,False
+131,Rule of thumb,4,3,False
+131,Rule of thumb + weight check,4,3,False
+131,Planner (tool),3,3,False
+132,Rule of thumb,10,5,False
+132,Rule of thumb + weight check,10,5,False
+132,Planner (tool),6,5,False
+133,Rule of thumb,11,9,False
+133,Rule of thumb + weight check,11,9,False
+133,Planner (tool),9,9,False
+134,Rule of thumb,4,4,False
+134,Rule of thumb + weight check,4,4,False
+134,Planner (tool),4,4,False
+135,Rule of thumb,10,5,False
+135,Rule of thumb + weight check,10,5,False
+135,Planner (tool),7,5,False
+136,Rule of thumb,4,3,False
+136,Rule of thumb + weight check,4,3,False
+136,Planner (tool),3,3,False
+137,Rule of thumb,10,6,False
+137,Rule of thumb + weight check,10,6,False
+137,Planner (tool),6,6,False
+138,Rule of thumb,8,5,False
+138,Rule of thumb + weight check,8,5,False
+138,Planner (tool),5,5,False
+139,Rule of thumb,3,2,False
+139,Rule of thumb + weight check,3,2,False
+139,Planner (tool),2,2,False
+140,Rule of thumb,6,5,False
+140,Rule of thumb + weight check,6,5,False
+140,Planner (tool),5,5,False
+141,Rule of thumb,14,9,False
+141,Rule of thumb + weight check,14,9,False
+141,Planner (tool),10,9,False
+142,Rule of thumb,4,3,False
+142,Rule of thumb + weight check,4,3,False
+142,Planner (tool),3,3,False
+143,Rule of thumb,12,7,False
+143,Rule of thumb + weight check,12,7,False
+143,Planner (tool),8,7,False
+144,Rule of thumb,9,4,False
+144,Rule of thumb + weight check,9,4,False
+144,Planner (tool),7,4,False
+145,Rule of thumb,6,3,False
+145,Rule of thumb + weight check,6,3,False
+145,Planner (tool),4,3,False
+146,Rule of thumb,11,7,False
+146,Rule of thumb + weight check,11,7,False
+146,Planner (tool),7,7,False
+147,Rule of thumb,6,3,False
+147,Rule of thumb + weight check,6,3,False
+147,Planner (tool),4,3,False
+148,Rule of thumb,8,4,False
+148,Rule of thumb + weight check,8,4,False
+148,Planner (tool),5,4,False
+149,Rule of thumb,8,5,False
+149,Rule of thumb + weight check,8,5,False
+149,Planner (tool),5,5,False
+150,Rule of thumb,4,2,False
+150,Rule of thumb + weight check,4,2,False
+150,Planner (tool),4,2,False
+151,Rule of thumb,6,4,False
+151,Rule of thumb + weight check,6,4,False
+151,Planner (tool),4,4,False
+152,Rule of thumb,13,8,False
+152,Rule of thumb + weight check,13,8,False
+152,Planner (tool),9,8,False
+153,Rule of thumb,6,5,False
+153,Rule of thumb + weight check,6,5,False
+153,Planner (tool),5,5,False
+154,Rule of thumb,10,5,False
+154,Rule of thumb + weight check,10,5,False
+154,Planner (tool),6,5,False
+155,Rule of thumb,3,2,False
+155,Rule of thumb + weight check,3,2,False
+155,Planner (tool),2,2,False
+156,Rule of thumb,10,5,False
+156,Rule of thumb + weight check,10,5,False
+156,Planner (tool),7,5,False
+157,Rule of thumb,12,8,False
+157,Rule of thumb + weight check,12,8,False
+157,Planner (tool),8,8,False
+158,Rule of thumb,7,3,False
+158,Rule of thumb + weight check,7,3,False
+158,Planner (tool),5,3,False
+159,Rule of thumb,7,5,False
+159,Rule of thumb + weight check,7,5,False
+159,Planner (tool),5,5,False
+160,Rule of thumb,10,5,False
+160,Rule of thumb + weight check,10,5,False
+160,Planner (tool),6,5,False
+161,Rule of thumb,11,6,False
+161,Rule of thumb + weight check,11,6,False
+161,Planner (tool),7,6,False
+162,Rule of thumb,10,6,False
+162,Rule of thumb + weight check,10,6,False
+162,Planner (tool),6,6,False
+163,Rule of thumb,4,2,False
+163,Rule of thumb + weight check,4,2,False
+163,Planner (tool),3,2,False
+164,Rule of thumb,5,3,False
+164,Rule of thumb + weight check,5,3,False
+164,Planner (tool),4,3,False
+165,Rule of thumb,6,4,False
+165,Rule of thumb + weight check,6,4,False
+165,Planner (tool),4,4,False
+166,Rule of thumb,11,5,False
+166,Rule of thumb + weight check,11,5,False
+166,Planner (tool),8,5,False
+167,Rule of thumb,13,8,False
+167,Rule of thumb + weight check,13,8,False
+167,Planner (tool),9,8,False
+168,Rule of thumb,12,7,False
+168,Rule of thumb + weight check,12,7,False
+168,Planner (tool),7,7,False
+169,Rule of thumb,4,3,False
+169,Rule of thumb + weight check,4,3,False
+169,Planner (tool),3,3,False
+170,Rule of thumb,4,3,False
+170,Rule of thumb + weight check,4,3,False
+170,Planner (tool),3,3,False
+171,Rule of thumb,11,7,False
+171,Rule of thumb + weight check,11,7,False
+171,Planner (tool),7,7,False
+172,Rule of thumb,11,6,False
+172,Rule of thumb + weight check,11,6,False
+172,Planner (tool),7,6,False
+173,Rule of thumb,9,5,False
+173,Rule of thumb + weight check,9,5,False
+173,Planner (tool),5,5,False
+174,Rule of thumb,5,2,False
+174,Rule of thumb + weight check,5,2,False
+174,Planner (tool),4,2,False
+175,Rule of thumb,8,5,False
+175,Rule of thumb + weight check,8,5,False
+175,Planner (tool),6,5,False
+176,Rule of thumb,11,7,False
+176,Rule of thumb + weight check,11,7,False
+176,Planner (tool),7,7,False
+177,Rule of thumb,8,6,False
+177,Rule of thumb + weight check,8,6,False
+177,Planner (tool),6,6,False
+178,Rule of thumb,10,6,False
+178,Rule of thumb + weight check,10,6,False
+178,Planner (tool),6,6,False
+179,Rule of thumb,12,7,False
+179,Rule of thumb + weight check,12,7,False
+179,Planner (tool),8,7,False
+180,Rule of thumb,9,5,False
+180,Rule of thumb + weight check,9,5,False
+180,Planner (tool),5,5,False
+181,Rule of thumb,7,6,False
+181,Rule of thumb + weight check,7,6,False
+181,Planner (tool),6,6,False
+182,Rule of thumb,13,7,False
+182,Rule of thumb + weight check,13,7,False
+182,Planner (tool),8,7,False
+183,Rule of thumb,9,6,False
+183,Rule of thumb + weight check,9,6,False
+183,Planner (tool),6,6,False
+184,Rule of thumb,9,7,False
+184,Rule of thumb + weight check,9,7,False
+184,Planner (tool),7,7,False
+185,Rule of thumb,10,6,False
+185,Rule of thumb + weight check,10,6,False
+185,Planner (tool),6,6,False
+186,Rule of thumb,8,4,False
+186,Rule of thumb + weight check,8,4,False
+186,Planner (tool),5,4,False
+187,Rule of thumb,13,8,False
+187,Rule of thumb + weight check,13,8,False
+187,Planner (tool),8,8,False
+188,Rule of thumb,11,7,False
+188,Rule of thumb + weight check,11,7,False
+188,Planner (tool),7,7,False
+189,Rule of thumb,10,6,False
+189,Rule of thumb + weight check,10,6,False
+189,Planner (tool),6,6,False
+190,Rule of thumb,9,6,False
+190,Rule of thumb + weight check,9,6,False
+190,Planner (tool),6,6,False
+191,Rule of thumb,7,5,False
+191,Rule of thumb + weight check,7,5,False
+191,Planner (tool),5,5,False
+192,Rule of thumb,12,9,False
+192,Rule of thumb + weight check,12,9,False
+192,Planner (tool),9,9,False
+193,Rule of thumb,9,5,False
+193,Rule of thumb + weight check,9,5,False
+193,Planner (tool),5,5,False
+194,Rule of thumb,11,5,False
+194,Rule of thumb + weight check,11,5,False
+194,Planner (tool),8,5,False
+195,Rule of thumb,6,4,False
+195,Rule of thumb + weight check,6,4,False
+195,Planner (tool),4,4,False
+196,Rule of thumb,5,3,False
+196,Rule of thumb + weight check,5,3,False
+196,Planner (tool),4,3,False
+197,Rule of thumb,14,9,False
+197,Rule of thumb + weight check,14,9,False
+197,Planner (tool),9,9,False
+198,Rule of thumb,7,5,False
+198,Rule of thumb + weight check,7,5,False
+198,Planner (tool),5,5,False
+199,Rule of thumb,13,7,False
+199,Rule of thumb + weight check,13,7,False
+199,Planner (tool),8,7,False

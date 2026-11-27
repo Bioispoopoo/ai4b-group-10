@@ -26,3 +26,4 @@ workspace/shared/
 venv/
 node_modules/
 .streamlit/secrets.toml
+workspace/scratch/
