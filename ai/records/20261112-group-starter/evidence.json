@@ -1,0 +1,46 @@
+{
+  "record_id": "20261112-group-starter",
+  "source_sha256": "9837ec84b8bdb8cab74876de5c72c5e0cfdce89d471ef9aa958332e73492717e",
+  "source_rows": 2,
+  "extractor": "scripts/workshop_record.py",
+  "capture": "the instructor's direction to the starter builder",
+  "completeness": "only the words the person chose to record",
+  "transcript_format": "workshop-paste",
+  "execution_agents": [
+    "group-starter-builder"
+  ],
+  "execution_agent_basis": "the template builder's own identifier; fixture for the workshop",
+  "consent": {
+    "third_party_review": "cleared",
+    "reviewed_by": "group-starter-builder",
+    "note": "the named reviewer inspected evidence.json, summary.md and checks.jsonl before finalization"
+  },
+  "turns": [
+    {
+      "id": "T1",
+      "row": 1,
+      "timestamp": "2026-11-12T11:30:00Z",
+      "speaker": "human:amrhs-zohrevand",
+      "speaker_kind": "human",
+      "text": "Build the AI4B group project starter from TRACE-OS 0.1.0-rc25: the README, the answer notebook and the team charter for the students, the record and recheck helpers from the course workshop, and the group project rules appended to AGENTS.md. Set the governed and protected paths for a team of three.",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "14f8b5d988175dc6414230ab9843e4b23b3daee8a99f325ea297e4a539aa6325"
+      }
+    },
+    {
+      "id": "T2",
+      "row": 2,
+      "timestamp": "2026-11-12T11:30:00Z",
+      "speaker": "human:amrhs-zohrevand",
+      "speaker_kind": "human",
+      "text": "we shouud also have the meeting-intake-skill added to their repositories so when they are doing trace they could do meeting intakes as well",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "e022e9e28f57474133caac096ed1ccab17db340e396a6a5316a2470588e840f7"
+      }
+    }
+  ]
+}

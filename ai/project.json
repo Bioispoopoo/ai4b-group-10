@@ -1,0 +1,27 @@
+{
+  "accept_epoch": "29af351a43713ff631879b045a869f2e758856e8",
+  "custom_bibliography": false,
+  "policy_epoch": "29af351a43713ff631879b045a869f2e758856e8",
+  "schema_version": 1,
+  "shared_root": "workspace/shared",
+  "governed_paths": [
+    "FINAL_ANSWER.ipynb",
+    "TEAM_CHARTER.md",
+    "README.md",
+    "app/",
+    "evidence/",
+    "presentation/",
+    "scripts/",
+    "sources/"
+  ],
+  "protected_paths": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".skills/",
+    "ai/RECORD-CONVENTION.md"
+  ],
+  "course": {
+    "name": "AI for Business 2026-27, group project",
+    "kit": "TRACE-OS 0.1.0-rc25"
+  }
+}

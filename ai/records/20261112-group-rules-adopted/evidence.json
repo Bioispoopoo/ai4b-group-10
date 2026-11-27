@@ -1,0 +1,33 @@
+{
+  "record_id": "20261112-group-rules-adopted",
+  "source_sha256": "50613022dff98cfaf8a17a578a7bd6b42c7e8ecb9ca867a8b31825eb4a15999f",
+  "source_rows": 1,
+  "extractor": "scripts/workshop_record.py",
+  "capture": "the instructor's direction to the starter builder",
+  "completeness": "only the words the person chose to record",
+  "transcript_format": "workshop-paste",
+  "execution_agents": [
+    "group-starter-builder"
+  ],
+  "execution_agent_basis": "the template builder's own identifier; fixture for the workshop",
+  "consent": {
+    "third_party_review": "cleared",
+    "reviewed_by": "group-starter-builder",
+    "note": "the named reviewer inspected evidence.json, summary.md and checks.jsonl before finalization"
+  },
+  "turns": [
+    {
+      "id": "T1",
+      "row": 1,
+      "timestamp": "2026-11-12T11:31:00Z",
+      "speaker": "human:amrhs-zohrevand",
+      "speaker_kind": "human",
+      "text": "Record that the group project rules in AGENTS.md are adopted for every agent working in this repository.",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "50613022dff98cfaf8a17a578a7bd6b42c7e8ecb9ca867a8b31825eb4a15999f"
+      }
+    }
+  ]
+}

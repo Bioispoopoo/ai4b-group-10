@@ -1,0 +1,1 @@
+{"kind": "self-test", "runner": "python scripts/trace_record.py registries", "method": "registry validation after the row", "result": "PASS", "artifact": "sources/transitions.jsonl"}

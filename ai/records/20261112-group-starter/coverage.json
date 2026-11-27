@@ -1,0 +1,17 @@
+{
+  "record_id": "20261112-group-starter",
+  "summary_sha256": "bb1554952420772d49771fcab095a5f4820fb5a303e52664eda5b2a750f3815c",
+  "evidence_sha256": "c44e841fd87be2c59fabb036910388ae658836a9a049ed17606938d8f698b9db",
+  "decisions_sha256": null,
+  "checks_sha256": "36eaee1472cf51a9c8f35fec02bbaf26701075a271f8bcbc80053114c3546683",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    },
+    {
+      "turn": "T2",
+      "status": "summarized"
+    }
+  ]
+}

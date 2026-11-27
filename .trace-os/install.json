@@ -1,0 +1,425 @@
+{
+  "agent": "none",
+  "files": {
+    ".env.example": {
+      "policy": "seed",
+      "sha256": "b10e9e51a5839cdeae0a836c044b90291e763866e802c70ebaacf13b3e0344d8"
+    },
+    ".gitattributes": {
+      "policy": "managed",
+      "sha256": "0f3b837c59adf64481fcceee003f413938263cd076c276b52c523c605f0b244a"
+    },
+    ".gitignore": {
+      "policy": "managed",
+      "sha256": "d21ea49a0da9edd48f5092bd33c8da926293fb9ca8876f18e674e6a9f35386fa"
+    },
+    ".skills/claim-evidence-audit/SKILL.md": {
+      "policy": "managed",
+      "sha256": "eb8364da85408c2d7116d99dcd54c7d1854d39d18bee99702683c0fee3457fb0"
+    },
+    ".skills/literature-processing/SKILL.md": {
+      "policy": "managed",
+      "sha256": "1937c4bbd03cf884102ae9e831980a43f27751b44f297c2034409782fe214deb"
+    },
+    ".skills/meeting-and-idea-intake/SKILL.md": {
+      "policy": "managed",
+      "sha256": "4a8a6f2f2beca000d79361c0953b063d8891a898fcef2a2b14a3fddd9555e36c"
+    },
+    ".skills/trace-acceptance/SKILL.md": {
+      "policy": "managed",
+      "sha256": "e209e62773595eefd926c0daa6303458d530d6283a0dfe57c49baf1b2e4c8673"
+    },
+    ".skills/trace-check/SKILL.md": {
+      "policy": "managed",
+      "sha256": "2fa455996fb095484cb01b8524c01fa82a9ba0bc0f7185b51918bc9966b66a92"
+    },
+    ".skills/trace-ctransition/SKILL.md": {
+      "policy": "managed",
+      "sha256": "53ba942a05c9d3f70eefc090facaf62cf62c2ba06ebff368d50dfb71f287d6cf"
+    },
+    ".skills/trace-evaluate/SKILL.md": {
+      "policy": "managed",
+      "sha256": "f272b3712febdb0dfb8a0022cbddf87328394a94be99b8cd882f82b8965568e0"
+    },
+    ".skills/trace-review/SKILL.md": {
+      "policy": "managed",
+      "sha256": "f5eda62eff061c2077ac16e346d33fed56619befc9bd3ccaf9d6491b286d7e0e"
+    },
+    ".skills/trace-state/SKILL.md": {
+      "policy": "managed",
+      "sha256": "c7a186a4e1730e433ecbd5d3f9d40a75d2e92fc1cd52d36f6f02c86240d5ec57"
+    },
+    ".skills/zotero-knowledge-base/SKILL.md": {
+      "policy": "managed",
+      "sha256": "454ac995984b71e81497de1a69267fee522e527251d04c7443fedbc29e15e9e5"
+    },
+    "AGENTS.md": {
+      "policy": "seed",
+      "sha256": "35965ad44dac2a508c78ff85b3fb138aa86cc4830eb180f88a8670c592095de4"
+    },
+    "CLAUDE.md": {
+      "policy": "seed",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    "README.md": {
+      "policy": "seed",
+      "sha256": "19e0b7d52c88bd89e20b974b8fe6539cf15620c0ea6a60a26f2f5f6e1e957d10"
+    },
+    "RELEASE-NOTICE.md": {
+      "policy": "managed",
+      "sha256": "190974328d48bf0b76fa7edf1696d63b1504884972597f92cd655f1eb2fb9b58"
+    },
+    "SETUP-AGENT.md": {
+      "policy": "managed",
+      "sha256": "1312f64f14d27e865cf27b810390599eabba3ce2df2e670584e3513104948429"
+    },
+    "WORKFLOW.md": {
+      "policy": "seed",
+      "sha256": "850324ad2f4b8ee6f145593c526bbb8e0f6d5410e26b92df6432337d24fdfa18"
+    },
+    "ai/RECORD-CONVENTION.md": {
+      "policy": "seed",
+      "sha256": "62aeb75399bd4b86dd79713745bc74bb09791292e9fb08c6dbff5c9297252f65"
+    },
+    "ai/SKILL-RUN-CONTRACT.md": {
+      "policy": "managed",
+      "sha256": "e8a1e5d37237bff381023a0eef9739ab8785a03b4779bb2dc6722c4dc47d1b74"
+    },
+    "ai/SKILLS-IN-USE.md": {
+      "policy": "seed",
+      "sha256": "e31962e57be73bc496c09207c69ce14b4c5b44adcd5d25022ef2b033a0024773"
+    },
+    "ai/defects.jsonl": {
+      "policy": "seed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai/records/acceptances.jsonl": {
+      "policy": "seed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai/workflow-log.md": {
+      "policy": "seed",
+      "sha256": "9ccab2721b6852049e5af3219efc7a267f562685a546e8e81447870c9990e0d2"
+    },
+    "project.example.json": {
+      "policy": "managed",
+      "sha256": "69b27ccc143c295e8b480abc757e31d31c9be6a33110fae3675e73bb5d1ca1a7"
+    },
+    "scripts/INPUT-PROVENANCE.md": {
+      "policy": "managed",
+      "sha256": "646878a607e69919dfe553718ce866221f6dc72d83480fedc8ea0c31423d8c51"
+    },
+    "scripts/agentic-review-contract.md": {
+      "policy": "managed",
+      "sha256": "14bc5b6bb019fb60628ef1cc3ebff45044ed593e116ca83c74d410283f38bdfc"
+    },
+    "scripts/agentic_review.py": {
+      "policy": "managed",
+      "sha256": "aa87848e6a4ecaf03f7a99c48d2161f7b85f2383d3af7dfdd6bd4509db302422"
+    },
+    "scripts/agentic_review.schema.json": {
+      "policy": "managed",
+      "sha256": "57a38845378ed2c1748f9297b1fabe96905d88aacf13138b2fff942efaaa4ce8"
+    },
+    "scripts/bootstrap.py": {
+      "policy": "managed",
+      "sha256": "c9bad202bf01c7608470cb96890a5f5bf7fc7e0263ce54955f50d6f19b7e3638"
+    },
+    "scripts/check_build_config.py": {
+      "policy": "managed",
+      "sha256": "fd1c14424b12f85558aa3404248cfe073adac72efd83b070336aac43f957a9d6"
+    },
+    "scripts/check_skill_handoff.py": {
+      "policy": "managed",
+      "sha256": "e20f211f650e7c738f498b19654189863f80f64c01cc77b4bc6cb5988cecaed0"
+    },
+    "scripts/check_skills.py": {
+      "policy": "managed",
+      "sha256": "c337de0e1c6c5c325e4a830afdfae1dcd7de9cbda77736662903f779f0f4a49c"
+    },
+    "scripts/check_workflow.py": {
+      "policy": "managed",
+      "sha256": "e8a3c416ab7ef7256646ee9ea974463f4de21cd90cbb89c726499fcc73fd66c6"
+    },
+    "scripts/cite_suggest.py": {
+      "policy": "managed",
+      "sha256": "1eaf97a115b4599d852628385cdab2c5ddca28c696359dde876032173efd9685"
+    },
+    "scripts/clean_corpus.py": {
+      "policy": "managed",
+      "sha256": "e4c9a88a39b52a7f45c3f2d75232e66d913da4dd38ad0b284307784e83614b9c"
+    },
+    "scripts/decision.example.json": {
+      "policy": "managed",
+      "sha256": "a5a970c03abea3943159819174386b04d6a7bf84f7f3937e90da7e92b964fd04"
+    },
+    "scripts/defect_ledger.py": {
+      "policy": "managed",
+      "sha256": "d9af5c4df1d2eaa06aef720776fcf3bea19f7b435aa0ff95c1e3cec98697a916"
+    },
+    "scripts/docling_extract_corpus.py": {
+      "policy": "managed",
+      "sha256": "2e780307f9810294f963173a190567b00c2b753b632b147c4100174466010aa0"
+    },
+    "scripts/input-annotation.example.json": {
+      "policy": "managed",
+      "sha256": "ec8adb33b390b6d22b4fb62bb9caba3a315d922ae554ad54463ef45f303b5469"
+    },
+    "scripts/input_provenance.py": {
+      "policy": "managed",
+      "sha256": "8b29449a489c371f5be557504134dbfcd2ca0042f220e30422051712e67175b3"
+    },
+    "scripts/kit_projects.py": {
+      "policy": "managed",
+      "sha256": "8a837fc546b19ff5fa53f8f537ef1ea28c3c903395385535d5c1998089aec532"
+    },
+    "scripts/meeting_quotes.py": {
+      "policy": "managed",
+      "sha256": "1c977c479c73bde1558049720132f9568ef3f42c9cec279e635fa405b27fd93d"
+    },
+    "scripts/record_privacy.py": {
+      "policy": "managed",
+      "sha256": "dac3e6658b1642c5b28bbcc446d3b79093dfefe0fa856fc20d94b31bfd469e75"
+    },
+    "scripts/review_grounding.py": {
+      "policy": "managed",
+      "sha256": "1fac784535398e1e226552505ba3269c536bfb02f97aef1218d6dbabba134506"
+    },
+    "scripts/review_inbox.py": {
+      "policy": "managed",
+      "sha256": "b538bce36482f14dce4d14e0d6dd47154f7a1c05b5cc98e6ad95e2605389fdb9"
+    },
+    "scripts/shared_folder.py": {
+      "policy": "managed",
+      "sha256": "a0386f7e0269d37aced6f50c51e871de41255ac767cd12af5e46f81d3ba87da3"
+    },
+    "scripts/shared_snapshot.py": {
+      "policy": "managed",
+      "sha256": "672a8681a4f392170ac7be925cf4f2bb19b43e954b8cc9e8d4eaebb130ed23cc"
+    },
+    "scripts/text_clean.py": {
+      "policy": "managed",
+      "sha256": "db55104867b35d6d4489d0afd62bc19025c80ce99ff520075c6cad4485d0728b"
+    },
+    "scripts/trace-skills-contract.md": {
+      "policy": "managed",
+      "sha256": "3ada11269f7fa4c6c376a030c7e06b648352297e83f37742ec80d5098dec0bd0"
+    },
+    "scripts/trace_defaults.py": {
+      "policy": "managed",
+      "sha256": "d8af439de041d79f3d494110e9dd8fe68d4a3f641450ccdb0201672a41397ad9"
+    },
+    "scripts/trace_record.py": {
+      "policy": "managed",
+      "sha256": "1ba33f9efcbcac2631a3580bb61636f3e73df484e824f9a367552f31934b5e67"
+    },
+    "scripts/trace_report.py": {
+      "policy": "managed",
+      "sha256": "535f7ffcc4a114d6a87af61a8377652ea03c2ed6c78e49dd3f46f78db31cbb58"
+    },
+    "scripts/trace_skills.py": {
+      "policy": "managed",
+      "sha256": "f1cb05e773b04cdb056494f035d331a2f8a96570f319c70d6f0a406a69fdeeba"
+    },
+    "scripts/trace_stats.py": {
+      "policy": "managed",
+      "sha256": "3499d70bb7b6382b5a0cb532ae21803516269e4b08885cf6b0fc0fdc5bba0ccf"
+    },
+    "scripts/trace_story.py": {
+      "policy": "managed",
+      "sha256": "dea8c17ebcbea63502a1d9ccc2651b955ad1d575930ca0c6a95347ca8de0daeb"
+    },
+    "scripts/verification-evidence.example.json": {
+      "policy": "managed",
+      "sha256": "48865de6ee1df3cf67392b27e6568ad70624b9753959c2386adf0023f2c0515c"
+    },
+    "scripts/zotero_add.py": {
+      "policy": "managed",
+      "sha256": "85e0cd2686784ba7bd3a38b03ec91d22da261bfbad114f11b7401d68a1bcc563"
+    },
+    "scripts/zotero_ask.py": {
+      "policy": "managed",
+      "sha256": "db2b9119a92e00ca05385bc1bf780aa34998049cec134540996a674dc3777080"
+    },
+    "scripts/zotero_attach.py": {
+      "policy": "managed",
+      "sha256": "14537bd63f7dbcc699cf53e5f82b6b2c2a18047ceec75c5443a27983a62b6ab9"
+    },
+    "scripts/zotero_attach_cleantext.py": {
+      "policy": "managed",
+      "sha256": "7be0c321350671d9b52736203e435829d1c766265ccbd7492e152dbc8f83649c"
+    },
+    "scripts/zotero_clean.py": {
+      "policy": "managed",
+      "sha256": "e556988e4aa088658a9d4d331ce039110d3d9d16de38836bd6476df235805da7"
+    },
+    "scripts/zotero_common.py": {
+      "policy": "managed",
+      "sha256": "d3dd426b9aa951c839c975ea206fa6b8b470ca6f46a6ca5ba8c1a6c73d79a03f"
+    },
+    "scripts/zotero_dedupe.py": {
+      "policy": "managed",
+      "sha256": "67ef68cb393066670a7df57a5de660ef87e853c00cb5d22c53325693b807e2fb"
+    },
+    "scripts/zotero_enrich.py": {
+      "policy": "managed",
+      "sha256": "a300accda23377bdfd209c1c52545d4aaff83f306e43e7b6f0d1791d58a5e40e"
+    },
+    "scripts/zotero_fill.py": {
+      "policy": "managed",
+      "sha256": "2b855e1f4249de183cfaf3a0d6a379c398665e2464f0f05269c3264ac35b9d65"
+    },
+    "scripts/zotero_index.py": {
+      "policy": "managed",
+      "sha256": "180d75a114cae5ee559f5c8566631460fca48410ce02ab28870832d5f6994f87"
+    },
+    "scripts/zotero_reorg.py": {
+      "policy": "managed",
+      "sha256": "29702aa4e37d98036062e4ad6cff6e41f793a60dd16d628bb1636ee854bd30ef"
+    },
+    "scripts/zotero_taxonomy.example.json": {
+      "policy": "managed",
+      "sha256": "0d62ab8fdcd0dbd577eda9b31a6c167be881437363a44b45d2b2146b4c38cc01"
+    },
+    "sources/intake.jsonl": {
+      "policy": "seed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/memos/NOTES-CONVENTION.md": {
+      "policy": "seed",
+      "sha256": "797fcdef7756f3ffe61f26b07c0d869ffe75e2ffad8d64ca0aa39d7b841251dd"
+    },
+    "starter-manifest.json": {
+      "policy": "managed",
+      "sha256": "63cce6dcbda789cdf80b0a2d500f9e4062060f3e3c3157ce8780d1f68c045af9"
+    },
+    "tests/test_acceptance_queue.py": {
+      "policy": "managed",
+      "sha256": "ca3524e85743c20daca45dbf4877f1876c50eb59d3e3f011a05feb04687c21ea"
+    },
+    "tests/test_agent_session.py": {
+      "policy": "managed",
+      "sha256": "db77dbf935f6c7109daac82437fce2055c0d2bbe6494e0e91cf6ab0518fb8fb2"
+    },
+    "tests/test_agentic_review.py": {
+      "policy": "managed",
+      "sha256": "aa7995bf535e9b9ad877365714b949d88b4254d661710f3641da875362cd6e20"
+    },
+    "tests/test_bootstrap.py": {
+      "policy": "managed",
+      "sha256": "54524fd0c3979e25984e1b4cf9eb61a039136de13f778c4e95e7c70027225478"
+    },
+    "tests/test_check_skill_handoff.py": {
+      "policy": "managed",
+      "sha256": "3194d23491469ab24bcfbaf0899808c12d82cb471d5891194a47fbb51209943d"
+    },
+    "tests/test_defect_ledger.py": {
+      "policy": "managed",
+      "sha256": "da579b139b6c53d2d7d95eda7c3d91764b987c2bb622cf542cfd0298281cf823"
+    },
+    "tests/test_input_provenance.py": {
+      "policy": "managed",
+      "sha256": "3dbe0e848ddf0bf3b6a5b43f0be701839842a0e6cb400ec4e2bd9b2f2f7abc9c"
+    },
+    "tests/test_kit_projects.py": {
+      "policy": "managed",
+      "sha256": "f934f732afea15480e10ba1814a76bd67109360ed28dc8a77bc705e6969cf879"
+    },
+    "tests/test_meeting_quotes.py": {
+      "policy": "managed",
+      "sha256": "e65e11c5a2f75995e822bf226e65c5a2bc9e79a84507b9e6affd0a8290cc70ac"
+    },
+    "tests/test_record_keep.py": {
+      "policy": "managed",
+      "sha256": "155dfa2ae2f6501e8d314d416fa267b8874ae88c78a49dcfc1af7b417644402e"
+    },
+    "tests/test_review_grounding.py": {
+      "policy": "managed",
+      "sha256": "c2d268091b2df52899ac4d267e1f6f37393c840c56a737801808b4351480a710"
+    },
+    "tests/test_shared_folder.py": {
+      "policy": "managed",
+      "sha256": "873177da4594b7e22b0c612fe17a28d9d1af8cf918fa6d43c7399eb1b126f7c7"
+    },
+    "tests/test_shared_snapshot.py": {
+      "policy": "managed",
+      "sha256": "93621df2a6c26cf958cda884478d3704f5aaa7b7822e023c76720bbf6f418101"
+    },
+    "tests/test_trace_project.py": {
+      "policy": "managed",
+      "sha256": "cf903284640799dabc0802a1422eca6d848920231635883d6f6d9799f35381b0"
+    },
+    "tests/test_trace_record.py": {
+      "policy": "managed",
+      "sha256": "1b33c9d6964b3dfdff6b3c965708e40bc2103838c19ad498a100521acf5fdff2"
+    },
+    "tests/test_trace_report.py": {
+      "policy": "managed",
+      "sha256": "a8c767304410ed453810247ad4fb1bb1860c1ce4a5445c5c7ca549d29cdc7bca"
+    },
+    "tests/test_trace_skills.py": {
+      "policy": "managed",
+      "sha256": "581f4c640cded35bb111e34882ff60fd113912ececb2aab84094ba0818617d9c"
+    },
+    "tests/test_trace_skills_lifecycle.py": {
+      "policy": "managed",
+      "sha256": "d734ccd1402a3f71cb792aafe3f2f39e6a20ab051b1ef1ba460c5b5fc5e799e0"
+    },
+    "tests/test_trace_skills_scenarios.py": {
+      "policy": "managed",
+      "sha256": "d4ef961d395c0267afc391750b6a17a3730eaf048094290daa432cc03dd23657"
+    },
+    "tests/test_trace_stats.py": {
+      "policy": "managed",
+      "sha256": "956d32bee6644d239f25c3b0bbf420861d85dd7de70cad841fa546c88248f13c"
+    },
+    "tests/test_trace_story.py": {
+      "policy": "managed",
+      "sha256": "f0d30d965a54991cafc68c7124216db9462b16b4c6063d8cd0814c4db54691cb"
+    },
+    "tests/test_workflow_skill_parity.py": {
+      "policy": "managed",
+      "sha256": "337eaf4e086031811685cfc957736a8eb30655e29f46ea23804306932d3a91cb"
+    },
+    "tests/test_zotero_scripts.py": {
+      "policy": "managed",
+      "sha256": "e41c8c31ab0244761a0c67f3d98c225a869aefe941851bb6d81b489c02c84b1f"
+    },
+    "workspace/sandbox/README.md": {
+      "policy": "seed",
+      "sha256": "4d8f5b9ae2f7b843281365b5820df9696b34188b3de73d9059888e4d01ee6a84"
+    }
+  },
+  "instruction_sections": {
+    "core-workflow": {
+      "current_sha256": "35965ad44dac2a508c78ff85b3fb138aa86cc4830eb180f88a8670c592095de4",
+      "path": "AGENTS.md",
+      "release_sha256": "35965ad44dac2a508c78ff85b3fb138aa86cc4830eb180f88a8670c592095de4",
+      "status": "release",
+      "version": 6
+    },
+    "skill-routing": {
+      "current_sha256": "e31962e57be73bc496c09207c69ce14b4c5b44adcd5d25022ef2b033a0024773",
+      "path": "ai/SKILLS-IN-USE.md",
+      "release_sha256": "e31962e57be73bc496c09207c69ce14b4c5b44adcd5d25022ef2b033a0024773",
+      "status": "release",
+      "version": 3
+    },
+    "working-routine": {
+      "current_sha256": "850324ad2f4b8ee6f145593c526bbb8e0f6d5410e26b92df6432337d24fdfa18",
+      "path": "WORKFLOW.md",
+      "release_sha256": "850324ad2f4b8ee6f145593c526bbb8e0f6d5410e26b92df6432337d24fdfa18",
+      "status": "release",
+      "version": 3
+    }
+  },
+  "profile": "core",
+  "record_schema_version": 2,
+  "release": {
+    "manifest_sha256": "63cce6dcbda789cdf80b0a2d500f9e4062060f3e3c3157ce8780d1f68c045af9",
+    "source_commit": "3023540edacdd95a2e7a4db4e8bc28710ea89ce1",
+    "version": "0.1.0-rc25"
+  },
+  "schema_version": 1,
+  "version": "0.1.0-rc25"
+}

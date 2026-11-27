@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "by": "group-starter-builder",
+  "scope": "the team and the instructor",
+  "at": "2026-11-13T13:45:59.326321+00:00",
+  "files": {
+    "evidence.json": "c44e841fd87be2c59fabb036910388ae658836a9a049ed17606938d8f698b9db",
+    "summary.md": "bb1554952420772d49771fcab095a5f4820fb5a303e52664eda5b2a750f3815c",
+    "coverage.json": "af54a3c48f40a4126a25401d1d5319bb3fdfac211660d1c1c2fdb46525575410",
+    "checks.jsonl": "36eaee1472cf51a9c8f35fec02bbaf26701075a271f8bcbc80053114c3546683"
+  },
+  "limit": "Records the caller's disclosure review, not independent acceptance, source permission or authorization to send data elsewhere."
+}

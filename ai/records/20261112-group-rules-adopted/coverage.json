@@ -1,0 +1,13 @@
+{
+  "record_id": "20261112-group-rules-adopted",
+  "summary_sha256": "f46621cc071c255680a3a1769488381a8fa9be0bbb884af860d92c710bea8a05",
+  "evidence_sha256": "1e1672447d45d6eb1a03ef3bbc64ebb88f915f38f3090e3afebc545f2954f2b0",
+  "decisions_sha256": null,
+  "checks_sha256": "407d6d92af3ab0ee04d4ac69e962abad9009293ff9a575187a7e29867ab2a67e",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    }
+  ]
+}
