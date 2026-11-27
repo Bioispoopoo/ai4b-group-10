@@ -26,7 +26,7 @@ The instructor provides this private repository and invites the three team membe
 - **Real AI and demonstration mode:** without a key the app runs in a clearly labelled **DEMO MODE**: no language model is called, the order is read by fixed text rules (the Q6 baseline), and the plan comes from the same real planner. To use the language model, copy `.env.example` to `.env` in the repository root and fill in one free key, for example `LLM_PROVIDER=groq` and `GROQ_API_KEY=...` (from console.groq.com); `gemini` and `openrouter` also work. `.env` is ignored by Git: never commit a key. Nothing in the app is cached or simulated: every plan is computed when you press the button. The saved model evaluation is in [`evidence/`](evidence/) (Q6).
 - **Command line, without the browser:** `python app/agent.py --demo "box 43 x 69, box 49 x 31"` prints the same plan as text.
 - **Tests:** `python -m pytest tests/test_pallet_app.py -q` (the language model is replaced by a scripted fake).
-- **Fresh-copy check:** [to be done by a teammate on their own computer and recorded in TRACE; not yet done].
+- **Fresh-copy check:** 27 November 2026, by the coding agent (not yet by a person): a fresh clone of commit 80b6104 into a new Python 3.13 virtual environment on Linux, then exactly the Install and Start commands above. Result: dependencies installed, the app started in demo mode, **Make plan** on the sample order showed Plan: 3 pallets, minimum 3, rule of thumb 4; **Unknown box** showed a question and no plan; the command-line demo and `tests/test_pallet_app.py` (6 passed) also ran. Not covered: Windows or macOS, live mode with a key. A teammate should repeat this on their own computer.
 
 ## Where to look
 
