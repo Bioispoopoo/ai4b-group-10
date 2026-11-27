@@ -174,6 +174,9 @@ if st.button("Make plan", type="primary"):
         res["lb"], res["rule_n"] = lower_bound(L), len(baseline_plan(L, True))
     S.result = res
     S.pop("editor", None)
+    if res["action"] == "defer":  # recorded at once, so it cannot be forgotten
+        escalate(res["reply"] or "Safety problem reported by the picker", "assistant")
+        st.rerun()  # redraw the sidebar so the escalation is listed
 
 # --------------------------------------------------------------------------- output
 if st.button("⚠️ Problem on the floor (wet or damaged boxes, accident, broken equipment): call the shift lead"):
@@ -187,10 +190,10 @@ if res is None:
 
 tag = "LIVE model" if res["mode"] == "live" else "DEMO MODE (rules, no model)"
 if res["action"] == "defer":
-    st.error(f"**Stop: this needs the shift lead.** ({tag})\n\n{res['reply']}")
-    if st.button("Record escalation"):
-        escalate(res["reply"] or "Safety problem reported by picker", "assistant")
-        st.rerun()
+    st.error(f"**Stop: this needs the shift lead.** ({tag})\n\n🤖 {res['reply']}")
+    st.warning("**This app does not contact anyone.** Even if the message above says the shift lead "
+               "was notified, call or radio the shift lead yourself now. The case is listed under "
+               "Escalations in the sidebar, where you can download a note for them.")
     st.stop()
 if res["action"] != "plan":
     st.warning(f"**A question before planning** ({tag})\n\n{res['reply'] or 'Please check the order: every line needs a box ID (1-50) and a whole number of boxes.'}")
