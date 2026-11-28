@@ -39,6 +39,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
+APP_VERSION = "28 Nov 2026, v3 (big build drawing, key from secrets)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -215,6 +216,7 @@ with h3:
     if st.button("⚠️ Problem on the floor", type="secondary", width="stretch",
                  help="Wet or damaged boxes, an accident or broken equipment"):
         escalate("Picker reported a problem on the floor", "picker")
+st.markdown(f'<div style="font-size:.72rem;color:#9aa1ab;margin-top:-.4rem">App version: {APP_VERSION}</div>', unsafe_allow_html=True)
 if not use_live:
     st.caption("Demo mode: the order is read by fixed text rules, which do not understand numbers in words, "
                "Dutch wording or safety problems. The stacking plan comes from the same real planner.")
@@ -451,3 +453,4 @@ with right:
         if c3.button("Change the plan", width="stretch"):
             go("edit"); st.rerun()
     st.caption(f"Planned in {res['seconds']:.1f} s.")
+
