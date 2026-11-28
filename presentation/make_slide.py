@@ -34,46 +34,44 @@ shot = base64.b64encode((ROOT / "presentation" / "slide_build_step.png").read_by
 flow = base64.b64encode((EV / "q6_workflow.png").read_bytes()).decode()
 
 evidence = [
-    (f"{planner:.1f} vs {rule:.1f}", "pallets per order: our planner vs the pickers' rule of thumb (200 test orders)"),
-    (f"{mins['app']:.1f} vs {mins['chatbot']:.1f} min", f"to a safe plan: our app vs an ordinary AI chatbot ({users.tester.nunique()} test users, same orders)"),
-    (f"{agent_ok}/{n_msg}", f"picker messages handled right, incl. {int(defer.agent_correct.sum())}/{len(defer)} safety cases (fixed rules: {rules_ok}/{n_msg})"),
-    ("0", "unsafe plans shown by the app" + (f"; a plain chatbot: {asst_bad} of {len(asst)}" if asst is not None
-                                            else f"; the model alone: {alone_bad} of {len(B)}")),
+    (f"{planner:.1f} vs {rule:.1f}", "pallets per order", "vs pickers' rule of thumb"),
+    (f"{mins['app']:.1f} vs {mins['chatbot']:.1f}", "minutes to a safe plan", f"vs an AI chatbot ({users.tester.nunique()} test users)"),
+    (f"{agent_ok}/{n_msg}", "orders read right", f"incl. {int(defer.agent_correct.sum())}/{len(defer)} safety stops"),
+    ("0", "unsafe plans", f"plain chatbot: {asst_bad} of {len(asst)}" if asst is not None else f"model alone: {alone_bad} of {len(B)}"),
 ]
-ev_html = "".join(f'<div class="ev"><div class="num">{n}</div><div class="lab">{t}</div></div>' for n, t in evidence)
+ev_html = "".join(f'<div class="ev"><div class="num">{n}</div><div class="lab">{a}</div><div class="sm">{c}</div></div>'
+                  for n, a, c in evidence)
+flow = base64.b64encode((ROOT / "presentation" / "slide_flow.png").read_bytes()).decode()
+app3d = base64.b64encode((ROOT / "presentation" / "slide_app_3d.png").read_bytes()).decode()
 
 html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Pallet Optimizer pitch</title>
 <style>
 @page {{ size: 1600px 900px; margin: 0 }}
-* {{ box-sizing: border-box }} body {{ margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: #1d2330 }}
-.slide {{ width: 1600px; height: 900px; padding: 36px 56px 26px; background: #f6f7f9; display: grid;
-  grid-template-columns: 1fr 1.05fr 0.95fr; grid-template-rows: auto 1fr auto; gap: 22px 34px }}
-h1 {{ grid-column: 1 / 4; margin: 0; font-size: 42px; letter-spacing: -.01em }}
-h1 span {{ color: #2a9d8f }} .sub {{ font-size: 22px; color: #5b6472; font-weight: 400; margin-top: 6px }}
-.card {{ background: #fff; border: 1px solid #e2e5ea; border-radius: 16px; padding: 24px 26px }}
-h2 {{ margin: 0 0 12px; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #2a9d8f }}
-p, li {{ font-size: 20px; line-height: 1.4; margin: 0 0 10px }} ul {{ padding-left: 20px; margin: 0 }}
-img {{ width: 100%; border-radius: 10px; border: 1px solid #e2e5ea }}
-.ev {{ margin-bottom: 13px }}
-.num {{ font-size: 34px; font-weight: 700; color: #1d2330; line-height: 1.1 }} .lab {{ font-size: 18px; line-height: 1.35; color: #3a4250 }}
-.foot {{ grid-column: 1 / 4; font-size: 16px; color: #5b6472; border-top: 1px solid #dfe2e7; padding-top: 12px }}
+* {{ box-sizing: border-box }} body {{ margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif }}
+.slide {{ width: 1600px; height: 900px; padding: 40px 56px 28px; background: #121418; color: #e9ecf1;
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: 22px }}
+h1 {{ margin: 0; font-size: 46px; letter-spacing: -.01em }} h1 span {{ color: #4cc3a4 }}
+.sub {{ font-size: 22px; color: #9aa3ae; margin-top: 4px }}
+.pics {{ display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 28px; min-height: 0 }}
+.pics img {{ width: 100%; height: 100%; object-fit: contain; border-radius: 14px; background: #15181d; border: 1px solid #2a313c; padding: 6px }}
+.cap {{ font-size: 15px; color: #9aa3ae; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px }}
+.pic {{ display: flex; flex-direction: column; min-height: 0 }}
+.nums {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px }}
+.ev {{ background: #1b1f26; border: 1px solid #2a313c; border-radius: 14px; padding: 14px 18px }}
+.num {{ font-size: 36px; font-weight: 700; color: #fff; line-height: 1.1 }}
+.lab {{ font-size: 18px; color: #cfd5de; margin-top: 2px }} .sm {{ font-size: 14px; color: #8c96a3; margin-top: 2px }}
+.foot {{ font-size: 15px; color: #8c96a3 }}
 </style></head><body><div class="slide">
-<h1>Pallet Optimizer: <span>fewer pallets, no crushed boxes</span>
- <div class="sub">For order pickers at BE Fresh who build mixed fruit-and-vegetable pallets by judgement</div></h1>
-<div class="card"><h2>Problem and user</h2>
- <p>An order picker decides alone how to stack dozens of mixed boxes. A wrong guess means restacking, extra pallets on the truck, or crushed produce.</p>
- <h2 style="margin-top:22px">What the app does</h2>
- <img src="data:image/png;base64,{flow}" alt="workflow"></div>
-<div class="card"><h2>Built layer by layer</h2>
- <img src="data:image/png;base64,{shot}" alt="build mode screenshot">
- <p style="margin-top:14px">The AI reads the order (Dutch or English) and asks or calls the shift lead when needed; our code makes and checks every plan; the picker builds it layer by layer and can overrule it.</p></div>
-<div class="card"><h2>Evidence</h2>{ev_html}
- <h2 style="margin-top:8px">Limits</h2>
- <ul><li>Synthetic orders; box data not BE Fresh's own</li>
- <li>Assumed limits: 1650 mm, 1000 kg</li><li>2 peer testers; not yet on the warehouse floor</li></ul></div>
-<div class="foot">AI for Business 2026-27 · Group 10 · Code, data and every result: FINAL_ANSWER.ipynb and evidence/ in the team repository</div>
+<div><h1>Pallet Optimizer: <span>a safe stacking plan in seconds</span></h1>
+<div class="sub">For BE Fresh order pickers who stack mixed fruit-and-vegetable pallets by judgement</div></div>
+<div class="pics">
+ <div class="pic"><div class="cap">How it works</div><img src="data:image/png;base64,{flow}" alt="workflow"></div>
+ <div class="pic"><div class="cap">What the picker sees</div><img src="data:image/png;base64,{app3d}" alt="app in 3D"></div>
+</div>
+<div class="nums">{ev_html}</div>
+<div class="foot">Limits: synthetic orders · box data not BE Fresh's own · assumed limits (1650 mm, 1000 kg) · 2 peer testers · Group 10, AI for Business 2026-27</div>
 </div></body></html>"""
 (ROOT / "presentation" / "slide.html").write_text(html)
 print("written presentation/slide.html")
-for n, t in evidence:
-    print(f"  {n:>12}  {t}")
+for n, a, c in evidence:
+    print(f"  {n:>12}  {a} ({c})")
