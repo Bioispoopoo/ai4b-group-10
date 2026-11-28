@@ -1,0 +1,3 @@
+[theme]
+# Green for "on" and for the main buttons (red read as "off" or "danger" to users)
+primaryColor = "#1d7a63"
