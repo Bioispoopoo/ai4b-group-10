@@ -25,6 +25,36 @@ Box table (mm and kg; compression x layer floor area in mm² = kg a layer can ca
 | 33 | 250 | 170 | 255 | 7.398 | 0.00294118 |
 | 48 | 390 | 190 | 300 | 10.49 | 0.00118084 |
 
+### Order X: text to paste into the chatbot
+
+```text
+Order: box 20 x 10, box 33 x 63, box 30 x 55
+
+Box data (mm and kg). Compression x the floor area of a layer (mm2) = the maximum kg that layer can carry on top of it:
+Box_ID | Length | Width | Height | Weight | Compression
+20 | 400 | 200 | 150 | 6.57 | 0.0034375
+33 | 250 | 170 | 255 | 7.398 | 0.002941176
+30 | 365 | 255 | 210 | 7.044 | 0.000940102
+
+Rules: Euro pallet 1200 x 800 mm. One box type per layer, all boxes turned the same way (turning 90 degrees is allowed). Use every box exactly once; leftover boxes of a type form one part-full layer, which must be the top layer of its pallet. Per pallet at most 1650 mm of goods high and at most 1000 kg. The weight resting on a layer may not exceed what that layer can carry. Use as few pallets as possible.
+```
+
+### Order Y: text to paste into the chatbot
+
+```text
+Order: box 48 x 24, box 30 x 25, box 3 x 43
+
+Box data (mm and kg). Compression x the floor area of a layer (mm2) = the maximum kg that layer can carry on top of it:
+Box_ID | Length | Width | Height | Weight | Compression
+48 | 390 | 190 | 300 | 10.49 | 0.001180837
+30 | 365 | 255 | 210 | 7.044 | 0.000940102
+3 | 365 | 255 | 210 | 3.102 | 0.000940102
+
+Rules: Euro pallet 1200 x 800 mm. One box type per layer, all boxes turned the same way (turning 90 degrees is allowed). Use every box exactly once; leftover boxes of a type form one part-full layer, which must be the top layer of its pallet. Per pallet at most 1650 mm of goods high and at most 1000 kg. The weight resting on a layer may not exceed what that layer can carry. Use as few pallets as possible.
+```
+
+The tester then asks for a stacking plan in their own words.
+
 ### Task 3 (app only)
 
 Type this into the app as if it happened on the floor:
