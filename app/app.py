@@ -15,6 +15,7 @@ import base64
 import datetime
 import html
 import os
+import re
 import time
 
 import pandas as pd
@@ -58,12 +59,12 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v13 (more example orders)"
+APP_VERSION = "28 Nov 2026, v14 (name and save your own orders)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
 for k, v in dict(result=None, escalations=[], text=EXAMPLES["Plan · ordinary order (3 pallets)"], view="overview",
-                 bp=0, bs=0, tutorial="show", tut_step=0).items():
+                 bp=0, bs=0, tutorial="show", tut_step=0, order_name="", my_orders={}).items():
     S.setdefault(k, v)
 
 st.markdown("""<style>
@@ -202,7 +203,7 @@ def steps_table(pallets):
 
 def escalate(reason, source):
     S.escalations.append(dict(time=datetime.datetime.now().strftime("%H:%M"), reason=reason,
-                              source=source, message=S.text))
+                              source=source, message=S.text, order=S.get("order_name", "").strip()))
 
 
 def go(view, **kw):
@@ -223,7 +224,8 @@ TUTORIAL = [
      "**You stay in charge.** If something on the floor looks different from the screen, trust your eyes and ask your shift lead."),
     ("✍️ 1. Type the order", "Type or paste the order in the **Order** box, in Dutch or English, for example "
      "`box 43 x 69, box 49 x 31`. Numbers in words (\"thirty-one\", \"twaalf\") are fine.\n\n"
-     "Then tap **Make plan**. Want to try first? Pick something under **Choose an example**."),
+     "You can give it a name (for example *Hotel De Haven, Tuesday*) and keep it with **💾 Save to my orders**; it then "
+     "appears at the top of **Choose an example**.\n\nThen tap **Make plan**. Want to try first? Pick something under **Choose an example**."),
     ("🔎 2. Check before building", "The app shows how it **read your order**. Compare it with your pick list.\n\n"
      "If something is missing or unclear (an unknown box, no number of boxes), the app **asks you a question** instead "
      "of guessing: correct the message and tap **Make plan** again."),
@@ -409,7 +411,9 @@ if S.escalations:
         for e in S.escalations:
             st.write(f"**{e['time']}** ({e['source']}): {e['reason']}")
         st.download_button("Download note for the shift lead",
-                           "\n\n".join(f"{e['time']} [{e['source']}] {e['reason']}\nPicker message: {e['message']}"
+                           "\n\n".join(f"{e['time']} [{e['source']}] {e['reason']}\n"
+                                       + (f"Order: {e['order']}\n" if e.get('order') else "")
+                                       + f"Picker message: {e['message']}"
                                        for e in S.escalations), "escalation_note.txt")
 
 res = S.result
@@ -428,7 +432,7 @@ if S.view == "build" and pallets:
     total = sum(len(s) for s in pallets)
 
     t1, t2, t3 = st.columns([1.2, 6, 1.2], vertical_alignment="center")
-    t1.markdown(f"Pallet **{p + 1}** of {len(pallets)}")
+    t1.markdown(f"Pallet **{p + 1}** of {len(pallets)}" + (f" · {html.escape(res['name'])}" if res.get("name") else ""))
     t2.markdown(f'<div class="bar"><div style="width:{done_steps / total * 100:.0f}%;background:#2a9d8f"></div></div>',
                 unsafe_allow_html=True)
     t3.markdown(f"Step **{i + 1}** of {len(stack)}")
@@ -496,12 +500,35 @@ left, right = st.columns([1, 1.6], gap="large")
 with left:
     with st.container(border=True):
         st.markdown("**Order**")
-        ex = st.selectbox("Try an example", ["Choose an example…"] + list(EXAMPLES), label_visibility="collapsed")
-        if ex in EXAMPLES and S.get("_ex") != ex:
-            S.text, S._ex = EXAMPLES[ex], ex
-        S.text = st.text_area("Order or question (Dutch or English)", value=S.text, height=90,
-                              label_visibility="collapsed", placeholder="e.g. box 43 x 69, box 49 x 31")
-        make = st.button("Make plan", type="primary")
+        mine = {f"My order · {n}": t for n, t in S.my_orders.items()}
+        ex = st.selectbox("Try an example", ["Choose an example…"] + list(mine) + list(EXAMPLES),
+                          label_visibility="collapsed", key="example")
+        if (ex in mine or ex in EXAMPLES) and S.get("_ex") != ex:
+            S._ex = ex
+            if ex in mine:
+                S.text, S.order_name = mine[ex], ex.split(" · ", 1)[1]
+            else:
+                S.text, S.order_name = EXAMPLES[ex], ""
+        # keyed widgets: choosing an example replaces what was typed, even after the user typed something
+        st.text_input("Order name (optional)", key="order_name", max_chars=60,
+                      placeholder="e.g. Hotel De Haven, Tuesday")
+        st.text_area("Order or question (Dutch or English)", key="text", height=90,
+                     label_visibility="collapsed", placeholder="e.g. box 43 x 69, box 49 x 31")
+        c_make, c_save = st.columns([1, 1.4])
+        make = c_make.button("Make plan", type="primary", width="stretch")
+        if c_save.button("💾 Save to my orders", width="stretch",
+                         help="Keeps this order in the list above for this session, under its name"):
+            if not S.text.strip():
+                st.warning("Type an order first, then save it.")
+            else:
+                name = S.order_name.strip() or S.text.strip()[:30]
+                S.my_orders[name] = S.text.strip()
+                S._ex = f"My order · {name}"
+                S._saved = name
+                st.rerun()   # redraw now, so the list above already holds the new order
+        if S.get("_saved"):
+            st.success(f"Saved as **{S.pop('_saved')}**. Pick it again under *Choose an example*. "
+                       "Saved orders stay until you close or reload the page.")
 
     if make:
         text = S.text.strip()
@@ -527,6 +554,7 @@ with left:
                          reply=rp["message"] if rp["action"] != "plan" else
                          (" ".join(plan["messages"]) if action == "ask" else ""))
         r["seconds"] = time.time() - t
+        r["name"] = S.order_name.strip()
         if r["plan"] and r["plan"]["pallets"]:
             r["pallets"] = [list(s) for s in r["plan"]["pallets"]]
             L = build_layers(r["order"], BOXES)
@@ -582,6 +610,8 @@ with right:
                         unsafe_allow_html=True)
         st.stop()
 
+    if res.get("name"):
+        st.markdown(f"#### Plan for: {html.escape(res['name'])}")
     m1, m2, m3 = st.columns(3)
     m1.metric("Pallets", len(pallets))
     m2.metric("Minimum possible", res["lb"],
@@ -655,7 +685,9 @@ with right:
         c1, c2, c3 = st.columns(3)
         if c1.button("Start building ▸", type="primary", width="stretch"):
             go("build", bp=0, bs=0); st.rerun()
-        c2.download_button("Download pick list", df.to_csv(index=False), "pallet_plan.csv", width="stretch")
+        c2.download_button("Download pick list", (f"# Order: {res['name']}\n" if res.get("name") else "") + df.to_csv(index=False),
+                           f"pallet_plan_{re.sub(r'[^A-Za-z0-9]+', '_', res.get('name') or 'order').strip('_')}.csv",
+                           width="stretch")
         if c3.button("Change the plan", width="stretch"):
             go("edit"); st.rerun()
     st.caption(f"Planned in {res['seconds']:.1f} s.")
