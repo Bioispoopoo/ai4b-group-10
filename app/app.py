@@ -19,6 +19,7 @@ import time
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 import agent
 from agent import BOXES, rule_parse, run_agent
@@ -40,7 +41,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v9 (why this stacking)"
+APP_VERSION = "28 Nov 2026, v10 (zooming the 3D view does not scroll the page)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -263,6 +264,41 @@ def legend(pallets):
                     + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top.\n\n" + BOX_NUMBERS)
 
 
+def _serve_plotly_js():
+    """Copy plotly.js from the installed plotly package to app/static/, which Streamlit serves at
+    /app/static/ (server.enableStaticServing in .streamlit/config.toml). No outside website needed."""
+    import shutil
+    from pathlib import Path
+    import plotly
+    dst = Path(__file__).parent / "static" / "plotly.min.js"
+    src = Path(plotly.__file__).parent / "package_data" / "plotly.min.js"
+    if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+        dst.parent.mkdir(exist_ok=True)
+        shutil.copyfile(src, dst)
+
+
+_serve_plotly_js()
+
+
+def show_3d(fig, height):
+    """Show the 3D figure in its own frame. Over the frame, wheel, trackpad and touch gestures only zoom and
+    turn the pallet; the page itself does not scroll (some browsers, e.g. on iPad, scroll both otherwise)."""
+    fig.update_layout(height=height)
+    body = fig.to_html(include_plotlyjs=False, full_html=False, default_height=f"{height}px", default_width="100%",
+                       config={"displaylogo": False, "displayModeBar": False, "scrollZoom": True, "responsive": True})
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{{margin:0;padding:0;height:100%;overflow:hidden;background:transparent;
+overscroll-behavior:contain;touch-action:none}}</style>
+<script src="/app/static/plotly.min.js"></script></head><body>{body}
+<script>
+// keep scrolling gestures inside the 3D view: plotly still receives them, the page does not move
+for (const t of ["wheel", "touchmove"]) {{
+  window.addEventListener(t, e => e.preventDefault(), {{passive: false}});
+}}
+</script></body></html>"""
+    components.html(page, height=height + 6, scrolling=False)
+
+
 # --------------------------------------------------------------------------- why this stacking
 WHY_GENERAL = f"""The planner does **not** follow a fixed rule such as *heaviest at the bottom*. It tries about
 **3,000 different stacking orders** and keeps the best one that passes every check:
@@ -439,10 +475,8 @@ if S.view == "build" and pallets:
     with right, st.container(border=True):
         t3d, t2d = st.tabs(["🧊 3D", "Side view"])
         with t3d:
-            st.plotly_chart(pallet_figure(pallets, BOXES, colours(pallets), only=p, highlight=i,
-                                          night=S.get("night", False), height=560),
-                            width="stretch", config={"displaylogo": False, "displayModeBar": False},
-                            key=f"b3d_{p}_{i}")
+            show_3d(pallet_figure(pallets, BOXES, colours(pallets), only=p, highlight=i,
+                                  night=S.get("night", False), height=560), 560)
             st.caption("Placed layers are solid, the current layer is outlined, later layers are see-through. "
                        "Drag to turn the pallet, pinch to zoom.")
         with t2d:
@@ -598,8 +632,7 @@ with right:
     with st.container(border=True):
         t3d, t2d = st.tabs(["🧊 3D", "Side view"])
         with t3d:
-            st.plotly_chart(pallet_figure(pallets, BOXES, colours(pallets), night=S.get("night", False), height=460),
-                            width="stretch", config={"displaylogo": False, "displayModeBar": False}, key="o3d")
+            show_3d(pallet_figure(pallets, BOXES, colours(pallets), night=S.get("night", False), height=460), 460)
             st.caption("Drag to turn, pinch or scroll to zoom. Each box is drawn where it goes in its layer.")
         with t2d:
             st.markdown(pallet_svg(pallets), unsafe_allow_html=True)
