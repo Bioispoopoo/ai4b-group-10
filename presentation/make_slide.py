@@ -32,12 +32,10 @@ shot = base64.b64encode((EV / "q7_build_mode.png").read_bytes()).decode()
 flow = base64.b64encode((EV / "q6_workflow.png").read_bytes()).decode()
 
 evidence = [
-    (f"{planner:.1f} vs {rule:.1f}", f"pallets per order: our planner vs the pickers' rule of thumb (200 test orders); the rule crushed a box in {crushed:.0%} of orders"),
-    (f"{agent_ok}/{n_msg}", f"picker messages handled right by the AI agent (fixed rules: {rules_ok}/{n_msg}); all {len(defer)} safety cases sent to the shift lead" if defer.agent_correct.all()
-     else f"picker messages handled right by the AI agent (fixed rules: {rules_ok}/{n_msg}); safety cases sent to the shift lead: {int(defer.agent_correct.sum())}/{len(defer)}"),
-    ("0", "unsafe plans shown by the app: every plan comes from code that checks height, weight and crush limits"
-     + (f"; a plain chatbot made {asst_bad} unsafe or incomplete plans out of {len(asst)}" if asst is not None
-        else f"; the model planning alone: {alone_bad} unsafe out of {len(B)}")),
+    (f"{planner:.1f} vs {rule:.1f}", "pallets per order: our planner vs the pickers' rule of thumb (200 test orders)"),
+    (f"{agent_ok}/{n_msg}", f"picker messages handled right, incl. {int(defer.agent_correct.sum())}/{len(defer)} safety cases (fixed rules: {rules_ok}/{n_msg})"),
+    ("0", "unsafe plans shown by the app" + (f"; a plain chatbot: {asst_bad} of {len(asst)}" if asst is not None
+                                            else f"; the model alone: {alone_bad} of {len(B)}")),
 ]
 ev_html = "".join(f'<div class="ev"><div class="num">{n}</div><div class="lab">{t}</div></div>' for n, t in evidence)
 
@@ -53,8 +51,8 @@ h1 span {{ color: #2a9d8f }} .sub {{ font-size: 22px; color: #5b6472; font-weigh
 h2 {{ margin: 0 0 12px; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #2a9d8f }}
 p, li {{ font-size: 20px; line-height: 1.4; margin: 0 0 10px }} ul {{ padding-left: 20px; margin: 0 }}
 img {{ width: 100%; border-radius: 10px; border: 1px solid #e2e5ea }}
-.ev {{ display: flex; gap: 16px; align-items: baseline; margin-bottom: 18px }}
-.num {{ font-size: 40px; font-weight: 700; min-width: 170px; color: #1d2330 }} .lab {{ font-size: 18px; line-height: 1.35; color: #3a4250 }}
+.ev {{ margin-bottom: 18px }}
+.num {{ font-size: 38px; font-weight: 700; color: #1d2330; line-height: 1.1 }} .lab {{ font-size: 18px; line-height: 1.35; color: #3a4250 }}
 .foot {{ grid-column: 1 / 4; font-size: 16px; color: #5b6472; border-top: 1px solid #dfe2e7; padding-top: 12px }}
 </style></head><body><div class="slide">
 <h1>Pallet Optimizer: <span>fewer pallets, no crushed boxes</span>
