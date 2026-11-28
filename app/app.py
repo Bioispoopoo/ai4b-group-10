@@ -59,7 +59,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v14 (name and save your own orders)"
+APP_VERSION = "28 Nov 2026, v15 (keeps the order text if the tutorial is closed very fast)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -229,7 +229,7 @@ TUTORIAL = [
     ("🔎 2. Check before building", "The app shows how it **read your order**. Compare it with your pick list.\n\n"
      "If something is missing or unclear (an unknown box, no number of boxes), the app **asks you a question** instead "
      "of guessing: correct the message and tap **Make plan** again."),
-    ("🎨 3. Read the plan", "The **🧊 3D** tab shows every box where it goes: drag to turn the pallet, and use **＋ Zoom in / － Zoom out**, **⟲ Turn** and **Reset view** under it. "
+    ("🎨 3. Read the plan", "The **🧊 3D** tab shows every box where it goes: drag to turn the pallet, and use **＋ In / － Out** (zoom), **⟲ Turn** and **Reset** under it. "
      "The **Side view** tab shows the same plan flat: each **column** is one pallet, each **block** one layer, **bottom first**.\n\n"
      "A label like **3 · 12× box 43** means: *step 3, put 12 boxes of box type 43*.\n\n"
      + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top, with nothing on it.\n\n" + BOX_NUMBERS),
@@ -291,13 +291,13 @@ def show_3d(make_fig, height, key):
     st.plotly_chart(make_fig(cam["zoom"], cam["turn"]).update_layout(height=height), width="stretch", key=key,
                     config={"displaylogo": False, "displayModeBar": False, "scrollZoom": False})
     b = st.columns(4)
-    if b[0].button("－ Zoom out", key=key + "_out", width="stretch"):
+    if b[0].button("－ Out", key=key + "_out", width="stretch"):
         cam["zoom"] = max(0.5, round(cam["zoom"] / 1.25, 3)); st.rerun()
-    if b[1].button("＋ Zoom in", key=key + "_in", width="stretch"):
+    if b[1].button("＋ In", key=key + "_in", width="stretch"):
         cam["zoom"] = min(4.0, round(cam["zoom"] * 1.25, 3)); st.rerun()
     if b[2].button("⟲ Turn", key=key + "_turn", width="stretch"):
         cam["turn"] = (cam["turn"] + 45) % 360; st.rerun()
-    if b[3].button("Reset view", key=key + "_reset", width="stretch"):
+    if b[3].button("Reset", key=key + "_reset", width="stretch"):
         S.cam = {"zoom": 1.0, "turn": 0}; st.rerun()
 
 
@@ -509,11 +509,18 @@ with left:
                 S.text, S.order_name = mine[ex], ex.split(" · ", 1)[1]
             else:
                 S.text, S.order_name = EXAMPLES[ex], ""
-        # keyed widgets: choosing an example replaces what was typed, even after the user typed something
-        st.text_input("Order name (optional)", key="order_name", max_chars=60,
+            S.order_box, S.name_box = S.text, S.order_name
+        # The boxes have their own widget keys; S.text and S.order_name keep a copy. If Streamlit drops a widget's
+        # state (e.g. the tutorial is skipped before the page has drawn the box), the copy puts it back.
+        if "order_box" not in S:
+            S.order_box = S.text
+        if "name_box" not in S:
+            S.name_box = S.order_name
+        st.text_input("Order name (optional)", key="name_box", max_chars=60,
                       placeholder="e.g. Hotel De Haven, Tuesday")
-        st.text_area("Order or question (Dutch or English)", key="text", height=90,
+        st.text_area("Order or question (Dutch or English)", key="order_box", height=90,
                      label_visibility="collapsed", placeholder="e.g. box 43 x 69, box 49 x 31")
+        S.text, S.order_name = S.order_box, S.name_box
         c_make, c_save = st.columns([1, 1.4])
         make = c_make.button("Make plan", type="primary", width="stretch")
         if c_save.button("💾 Save to my orders", width="stretch",
