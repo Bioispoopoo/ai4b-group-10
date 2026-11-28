@@ -22,6 +22,7 @@ import streamlit as st
 
 import agent
 from agent import BOXES, rule_parse, run_agent
+from view3d import pallet_figure
 from pallet import (MAX_LOAD_HEIGHT, MAX_LOAD_WEIGHT, PALLET_L, PALLET_W, SAFETY_MARGIN,
                     baseline_plan, boxes_per_layer, build_layers, lower_bound, plan_order)
 
@@ -39,7 +40,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v7 (tutorial, colour legend)"
+APP_VERSION = "28 Nov 2026, v8 (3D view)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -207,12 +208,14 @@ TUTORIAL = [
     ("🔎 2. Check before building", "The app shows how it **read your order**. Compare it with your pick list.\n\n"
      "If something is missing or unclear (an unknown box, no number of boxes), the app **asks you a question** instead "
      "of guessing: correct the message and tap **Make plan** again."),
-    ("🎨 3. Read the plan", "Each **column** is one pallet; each **block** is one layer, **bottom first**.\n\n"
+    ("🎨 3. Read the plan", "The **🧊 3D** tab shows every box where it goes: drag to turn the pallet, pinch to zoom. "
+     "The **Side view** tab shows the same plan flat: each **column** is one pallet, each **block** one layer, **bottom first**.\n\n"
      "A label like **3 · 12× box 43** means: *step 3, put 12 boxes of box type 43*.\n\n"
      + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top, with nothing on it.\n\n" + BOX_NUMBERS),
     ("🧱 4. Build it step by step", "Tap **Start building**. The app shows **one layer at a time**: how many boxes, "
      "which box, which way round, and how much weight will rest on it later.\n\n"
-     "Place the layer, then tap **Done, next step**. The drawing on the right highlights where you are."),
+     "Place the layer, then tap **Done, next step**. In 3D, layers you have placed are solid, the one to place now "
+     "has a dark outline, and layers still to come are see-through."),
     ("⚠️ 5. When something is wrong", "Wet or dented boxes, a fallen pallet, a broken forklift: tap **⚠️ Problem on the "
      "floor** and **call or radio your shift lead**. The app writes a note but **does not contact anyone itself**.\n\n"
      "Need a different stacking order? Use **Change the plan**: every change is checked, and an unsafe one can only "
@@ -371,8 +374,17 @@ if S.view == "build" and pallets:
             else: go("build", bp=p + 1, bs=0)
             st.rerun()
     with right, st.container(border=True):
-        st.markdown(pallet_svg(pallets, only=p, highlight=i, col_w=170, height=560), unsafe_allow_html=True)
-        st.caption("Current layer highlighted")
+        t3d, t2d = st.tabs(["🧊 3D", "Side view"])
+        with t3d:
+            st.plotly_chart(pallet_figure(pallets, BOXES, colours(pallets), only=p, highlight=i,
+                                          night=S.get("night", False), height=560),
+                            width="stretch", config={"displaylogo": False, "displayModeBar": False},
+                            key=f"b3d_{p}_{i}")
+            st.caption("Placed layers are solid, the current layer is outlined, later layers are see-through. "
+                       "Drag to turn the pallet, pinch to zoom.")
+        with t2d:
+            st.markdown(pallet_svg(pallets, only=p, highlight=i, col_w=170, height=560), unsafe_allow_html=True)
+            st.caption("Current layer highlighted")
         legend(pallets)
     b1, b2, _ = st.columns([1, 1, 3])
     if b1.button("Show whole plan", width="stretch"):
@@ -521,7 +533,13 @@ with right:
         st.stop()
 
     with st.container(border=True):
-        st.markdown(pallet_svg(pallets), unsafe_allow_html=True)
+        t3d, t2d = st.tabs(["🧊 3D", "Side view"])
+        with t3d:
+            st.plotly_chart(pallet_figure(pallets, BOXES, colours(pallets), night=S.get("night", False), height=460),
+                            width="stretch", config={"displaylogo": False, "displayModeBar": False}, key="o3d")
+            st.caption("Drag to turn, pinch or scroll to zoom. Each box is drawn where it goes in its layer.")
+        with t2d:
+            st.markdown(pallet_svg(pallets), unsafe_allow_html=True)
         legend(pallets)
     with st.container(border=True):
         col = colours(pallets)
