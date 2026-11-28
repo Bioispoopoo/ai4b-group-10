@@ -39,7 +39,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v3 (big build drawing, key from secrets)"
+APP_VERSION = "28 Nov 2026, v4 (drawing sized for iPad)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -124,7 +124,8 @@ def _pallet_svg(pallets, only, highlight, col_w, height, night):
     gap, base = 26, height - 34
     W = len(idx) * (col_w + gap)
     sc = (height - 44) / MAX_LOAD_HEIGHT
-    o = [f'<svg viewBox="0 0 {W} {height}" width="100%" style="max-height:{height + 20}px" '
+    # explicit pixel size: iPad browsers draw an SVG image without one far too small
+    o = [f'<svg viewBox="0 0 {W} {height}" width="{W}" height="{height}" '
          f'xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">',
          f'<line class="max" x1="0" x2="{W}" y1="{base - MAX_LOAD_HEIGHT * sc}" y2="{base - MAX_LOAD_HEIGHT * sc}" '
          f'stroke="{"#3a4351" if night else "#c9ced6"}" stroke-dasharray="4 4"/>',
@@ -140,7 +141,7 @@ def _pallet_svg(pallets, only, highlight, col_w, height, night):
             h = l["height"] * sc
             z -= h
             load = load_on(stack, i)
-            op = 1 if highlight is None or highlight == i else 0.3
+            op = 1 if highlight is None or highlight == i else 0.5
             stroke = ("#fff" if night else "#111") if highlight == i else ("#d1495b" if load > l["capacity"] else
                      ("#f0a202" if load > SAFETY_MARGIN * l["capacity"] else "none"))
             sw = 2.5 if stroke != "none" else 0
