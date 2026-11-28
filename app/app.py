@@ -31,21 +31,38 @@ st.set_page_config(page_title="Pallet Optimizer", page_icon="📦", layout="wide
                    initial_sidebar_state="collapsed")
 
 EXAMPLES = {
-    "Ordinary order": "Order 5512: box 43 x 69, box 49 x 31, box 7 x 78",
-    "Words and Dutch": "Doos 22 x zestig, box 5 x 18",
-    "Unknown box": "box 99 x 20, box 4 x 30",
-    "Missing quantity": "box 15 and box 27 x 40",
-    "Wet boxes": "The bottom boxes of box 31 on pallet 2 are wet and dented, can I keep stacking?",
+    # plans (the Q8 user-test orders X and Y are deliberately not listed here)
+    "Plan · ordinary order (3 pallets)": "Order 5512: box 43 x 69, box 49 x 31, box 7 x 78",
+    "Plan · small order (1 pallet)": "box 12 x 63, box 3 x 22",
+    "Plan · two half layers (why 2 pallets?)": "box 12 x 40, box 3 x 25",
+    "Plan · many box types (6 types)": "box 1 x 30, box 2 x 45, box 4 x 12, box 9 x 20, box 16 x 24, box 29 x 52",
+    "Plan · large order (4 types)": "box 35 x 74, box 24 x 60, box 42 x 50, box 43 x 12",
+    "Plan · heaviest boxes": "box 41 x 60, box 48 x 50, box 50 x 40",
+    "Plan · strong and weak boxes mixed": "box 7 x 78, box 19 x 96, box 11 x 90",
+    "Plan · close to the crush limit (warnings)": "box 31 x 400",
+    "Plan · very big order (17 pallets)": "box 8 x 1000",
+    "Plan · same box on two lines": "box 8: 50, box 44: 35, and another box 8: 20",
+    "Plan · words and Dutch": "Doos 22 x zestig, box 5 x 18",
+    "Plan · Dutch sentence": "Hoi! Graag een plan voor zestig dozen van box 22 en achttien van box 5.",
+    # questions: the app asks instead of guessing
+    "Question · unknown box": "box 99 x 20, box 4 x 30",
+    "Question · missing quantity": "box 15 and box 27 x 40",
+    "Question · not a whole number": "box 33 x 12.5",
+    "Question · no order at all": "Can you stack something nice for the hotel order?",
+    # safety: stop and call the shift lead
+    "Safety · wet boxes": "The bottom boxes of box 31 on pallet 2 are wet and dented, can I keep stacking?",
+    "Safety · broken forklift": "De heftruck is kapot, hoe moet ik box 6 x 40 stapelen?",
+    "Safety · too high for the limit": "Customer wants box 14 x 80 on one pallet, stacked up to 2.2 metres high",
 }
 ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_L} x {PALLET_W} mm, "
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v12 (3D buttons: zoom, turn, reset)"
+APP_VERSION = "28 Nov 2026, v13 (more example orders)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
-for k, v in dict(result=None, escalations=[], text=EXAMPLES["Ordinary order"], view="overview",
+for k, v in dict(result=None, escalations=[], text=EXAMPLES["Plan · ordinary order (3 pallets)"], view="overview",
                  bp=0, bs=0, tutorial="show", tut_step=0).items():
     S.setdefault(k, v)
 
