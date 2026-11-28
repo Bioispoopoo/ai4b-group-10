@@ -41,7 +41,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v11 (3D view fixed; page stays still while zooming)"
+APP_VERSION = "28 Nov 2026, v12 (3D buttons: zoom, turn, reset)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -59,6 +59,7 @@ st.markdown("""<style>
 .sw {display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.4em;vertical-align:-1px}
 .bar {height:8px;background:#e6e8ec;border-radius:99px;overflow:hidden;margin:.3rem 0}
 .bar > div {height:100%;border-radius:99px}
+.js-plotly-plot {touch-action:none}
 </style>""", unsafe_allow_html=True)
 
 
@@ -209,7 +210,7 @@ TUTORIAL = [
     ("🔎 2. Check before building", "The app shows how it **read your order**. Compare it with your pick list.\n\n"
      "If something is missing or unclear (an unknown box, no number of boxes), the app **asks you a question** instead "
      "of guessing: correct the message and tap **Make plan** again."),
-    ("🎨 3. Read the plan", "The **🧊 3D** tab shows every box where it goes: drag to turn the pallet, pinch to zoom. "
+    ("🎨 3. Read the plan", "The **🧊 3D** tab shows every box where it goes: drag to turn the pallet, and use **＋ Zoom in / － Zoom out**, **⟲ Turn** and **Reset view** under it. "
      "The **Side view** tab shows the same plan flat: each **column** is one pallet, each **block** one layer, **bottom first**.\n\n"
      "A label like **3 · 12× box 43** means: *step 3, put 12 boxes of box type 43*.\n\n"
      + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top, with nothing on it.\n\n" + BOX_NUMBERS),
@@ -264,30 +265,21 @@ def legend(pallets):
                     + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top.\n\n" + BOX_NUMBERS)
 
 
-def show_3d(fig, height, key):
-    """Streamlit's own plotly chart (loads everywhere); scroll_guard() keeps the page still over it."""
-    fig.update_layout(height=height)
-    st.plotly_chart(fig, width="stretch", key=key,
-                    config={"displaylogo": False, "displayModeBar": False, "scrollZoom": True})
-
-
-def scroll_guard():
-    """Over a 3D view, wheel and touch gestures should only zoom or turn the pallet. Some browsers (iPad) also
-    scroll the page. This tiny invisible component adds a listener in the app page that cancels the page
-    scroll for gestures that start on a plotly chart; plotly has already received them."""
-    components.html("""<script>
-    const doc = window.parent.document;
-    if (!doc.__palletScrollGuard) {
-      doc.__palletScrollGuard = true;
-      const onPlot = e => e.target && e.target.closest && e.target.closest('.js-plotly-plot');
-      for (const t of ['wheel', 'touchmove']) {
-        doc.addEventListener(t, e => { if (onPlot(e)) e.preventDefault(); }, {passive: false, capture: false});
-      }
-      const css = doc.createElement('style');
-      css.textContent = '.js-plotly-plot{touch-action:none;overscroll-behavior:contain}';
-      doc.head.appendChild(css);
-    }
-    </script>""", height=0)
+def show_3d(make_fig, height, key):
+    """3D view with buttons for zoom and turning. The mouse wheel scrolls the page as usual (no scroll zoom),
+    so the page and the 3D view never fight over the same gesture; dragging still turns the pallet."""
+    cam = S.setdefault("cam", {"zoom": 1.0, "turn": 0})
+    st.plotly_chart(make_fig(cam["zoom"], cam["turn"]).update_layout(height=height), width="stretch", key=key,
+                    config={"displaylogo": False, "displayModeBar": False, "scrollZoom": False})
+    b = st.columns(4)
+    if b[0].button("－ Zoom out", key=key + "_out", width="stretch"):
+        cam["zoom"] = max(0.5, round(cam["zoom"] / 1.25, 3)); st.rerun()
+    if b[1].button("＋ Zoom in", key=key + "_in", width="stretch"):
+        cam["zoom"] = min(4.0, round(cam["zoom"] * 1.25, 3)); st.rerun()
+    if b[2].button("⟲ Turn", key=key + "_turn", width="stretch"):
+        cam["turn"] = (cam["turn"] + 45) % 360; st.rerun()
+    if b[3].button("Reset view", key=key + "_reset", width="stretch"):
+        S.cam = {"zoom": 1.0, "turn": 0}; st.rerun()
 
 
 # --------------------------------------------------------------------------- why this stacking
@@ -390,7 +382,6 @@ with h3:
         S.tutorial, S.tut_step = "show", 0
 if S.tutorial == "show":
     tutorial()
-scroll_guard()
 st.markdown(f'<div style="font-size:.72rem;color:#9aa1ab;margin-top:-.4rem">App version: {APP_VERSION}</div>', unsafe_allow_html=True)
 if not use_live:
     st.caption("Demo mode: the order is read by fixed text rules, which do not understand numbers in words, "
@@ -467,10 +458,10 @@ if S.view == "build" and pallets:
     with right, st.container(border=True):
         t3d, t2d = st.tabs(["🧊 3D", "Side view"])
         with t3d:
-            show_3d(pallet_figure(pallets, BOXES, colours(pallets), only=p, highlight=i,
-                                  night=S.get("night", False), height=560), 560, key=f"b3d_{p}_{i}")
+            show_3d(lambda z, t: pallet_figure(pallets, BOXES, colours(pallets), only=p, highlight=i,
+                                               night=S.get("night", False), zoom=z, turn=t), 520, key="b3d")
             st.caption("Placed layers are solid, the current layer is outlined, later layers are see-through. "
-                       "Drag to turn the pallet, pinch to zoom.")
+                       "Drag to turn the pallet, or use the buttons.")
         with t2d:
             st.markdown(pallet_svg(pallets, only=p, highlight=i, col_w=170, height=560), unsafe_allow_html=True)
             st.caption("Current layer highlighted")
@@ -624,8 +615,9 @@ with right:
     with st.container(border=True):
         t3d, t2d = st.tabs(["🧊 3D", "Side view"])
         with t3d:
-            show_3d(pallet_figure(pallets, BOXES, colours(pallets), night=S.get("night", False), height=460), 460, key="o3d")
-            st.caption("Drag to turn, pinch or scroll to zoom. Each box is drawn where it goes in its layer.")
+            show_3d(lambda z, t: pallet_figure(pallets, BOXES, colours(pallets), night=S.get("night", False),
+                                               zoom=z, turn=t), 440, key="o3d")
+            st.caption("Drag to turn the pallets, or use the buttons. Each box is drawn where it goes in its layer.")
         with t2d:
             st.markdown(pallet_svg(pallets), unsafe_allow_html=True)
         legend(pallets)

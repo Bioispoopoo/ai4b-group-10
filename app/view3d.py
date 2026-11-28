@@ -6,6 +6,8 @@ Each layer is drawn as its real grid of boxes on a 1200 x 800 mm Euro pallet, tu
 way pallet.boxes_per_layer counts them. A half layer fills the grid row by row.
 In build mode, placed layers are solid, the current layer is outlined, later layers are ghosts.
 """
+import math
+
 import plotly.graph_objects as go
 
 from pallet import PALLET_L, PALLET_W
@@ -53,7 +55,7 @@ def _edges(xs, ys, z0, dx, dy, dz):
     return ex, ey, ez
 
 
-def pallet_figure(pallets, boxes, colours, only=None, highlight=None, night=False, height=520):
+def pallet_figure(pallets, boxes, colours, only=None, highlight=None, night=False, height=520, zoom=1.0, turn=0):
     """Plotly figure of all pallets (only=None) or one pallet with layer `highlight` as the current step."""
     idx = [only] if only is not None else list(range(len(pallets)))
     fig = go.Figure()
@@ -98,6 +100,15 @@ def pallet_figure(pallets, boxes, colours, only=None, highlight=None, night=Fals
     fig.update_layout(
         height=height, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor="rgba(0,0,0,0)",
         scene=dict(xaxis=axis, yaxis=axis, zaxis=axis, aspectmode="data",
-                   camera=dict(eye=dict(x=1.55, y=-1.9, z=1.05) if only is not None else dict(x=0.75, y=-2.6, z=1.25))),
-        dragmode="turntable")
+                   camera=dict(eye=_eye(only is not None, zoom, turn))),
+        dragmode="turntable", uirevision=f"{zoom}-{turn}-{only}")   # buttons change the view; a drag keeps it
     return fig
+
+
+def _eye(single, zoom, turn):
+    """Camera position: the default view, turned `turn` degrees around the pallet and moved closer by `zoom`."""
+    x, y, z = (1.55, -1.9, 1.05) if single else (0.75, -2.6, 1.25)
+    a = math.radians(turn)
+    x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+    return dict(x=x / zoom, y=y / zoom, z=z / zoom)
+
