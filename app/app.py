@@ -40,7 +40,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v8 (3D view)"
+APP_VERSION = "28 Nov 2026, v9 (why this stacking)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -214,7 +214,7 @@ TUTORIAL = [
      + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top, with nothing on it.\n\n" + BOX_NUMBERS),
     ("🧱 4. Build it step by step", "Tap **Start building**. The app shows **one layer at a time**: how many boxes, "
      "which box, which way round, and how much weight will rest on it later.\n\n"
-     "Place the layer, then tap **Done, next step**. In 3D, layers you have placed are solid, the one to place now "
+     "Place the layer, then tap **Done, next step**. Wondering why a layer goes where it goes? Open **Why is this layer here?**. In 3D, layers you have placed are solid, the one to place now "
      "has a dark outline, and layers still to come are see-through."),
     ("⚠️ 5. When something is wrong", "Wet or dented boxes, a fallen pallet, a broken forklift: tap **⚠️ Problem on the "
      "floor** and **call or radio your shift lead**. The app writes a note but **does not contact anyone itself**.\n\n"
@@ -261,6 +261,64 @@ def legend(pallets):
     with st.expander("What do the colours, labels and box numbers mean?"):
         st.markdown("A label like **3 · 12× box 43** means *step 3 (counted from the bottom), 12 boxes of box type 43*.\n\n"
                     + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top.\n\n" + BOX_NUMBERS)
+
+
+# --------------------------------------------------------------------------- why this stacking
+WHY_GENERAL = f"""The planner does **not** follow a fixed rule such as *heaviest at the bottom*. It tries about
+**3,000 different stacking orders** and keeps the best one that passes every check:
+
+1. **Hard rules (never broken):** at most {MAX_LOAD_HEIGHT} mm of goods and {MAX_LOAD_WEIGHT:.0f} kg per pallet; no layer
+   carries more weight than its boxes can hold; one box type per layer; a half layer only on top.
+2. **Goal:** as **few pallets** as possible.
+3. **Tie-break:** when two plans use the same number of pallets, it prefers the one that leaves **one pallet as empty
+   as possible**, so the other pallets are full. That small pallet is the easiest to combine with another order.
+
+What this means on the floor: a **light box can sit at the bottom** when it is **strong** (it can carry a lot), and
+pallets usually end when they reach the height limit, not the weight limit. These numbers are assumptions (see
+*Assumptions*); with wet or damaged boxes the real strength is lower, so stop and ask your shift lead."""
+
+
+def why_layer(stack, i):
+    """Facts behind one layer's place, computed from the plan (no invented reasons)."""
+    l = stack[i]
+    load, cap = load_on(stack, i), l["capacity"]
+    b = BOXES.loc[l["box_id"]]
+    out = []
+    if i == 0:
+        out.append("It is the **bottom layer** of this pallet, so it carries everything above it.")
+    if l["partial"]:
+        out.append("It is a **half layer**: the rules allow it only **on top**, with nothing on it.")
+    else:
+        out.append(f"It will carry **{load:.0f} kg** from the layers above and can hold **{cap:.0f} kg**, "
+                   f"so it uses **{(load / cap if cap else 0):.0%}** of its strength.")
+    heavier_above = [x for x in stack[i + 1:] if x["weight"] / x["n"] > b.Weight + 1e-9]
+    if heavier_above and not l["partial"]:
+        hb = heavier_above[0]
+        out.append(f"Heavier boxes (box {hb['box_id']}, {hb['weight'] / hb['n']:.1f} kg each) go **above** these "
+                   f"{b.Weight:g} kg boxes. That is allowed because this layer is **strong enough**: what counts is "
+                   f"the strength of the layer, not which box is heavier.")
+    if i == len(stack) - 1:
+        h = sum(x["height"] for x in stack); w = sum(x["weight"] for x in stack)
+        if h > MAX_LOAD_HEIGHT - 120:
+            out.append(f"It is the **last layer**: the pallet is now {h:.0f} of {MAX_LOAD_HEIGHT} mm high, so no "
+                       "further layer fits.")
+        elif not l["partial"]:
+            out.append(f"It is the **last layer** of this pallet ({h:.0f} mm, {w:.0f} kg): the remaining layers fit "
+                       "better on another pallet.")
+    return out
+
+
+def why_plan(pallets):
+    """Short facts per pallet for the overview."""
+    rows = []
+    for p, stack in enumerate(pallets, 1):
+        h = sum(x["height"] for x in stack); w = sum(x["weight"] for x in stack)
+        limit = "height limit reached" if h > MAX_LOAD_HEIGHT - 120 else (
+            "weight limit reached" if w > MAX_LOAD_WEIGHT - 50 else "the smallest pallet (see tie-break)")
+        tight = max(((load_on(stack, i) / x["capacity"]) if x["capacity"] else 0) for i, x in enumerate(stack))
+        rows.append(f"- **Pallet {p}:** {len(stack)} layer{'s' if len(stack) != 1 else ''}, {h:.0f} mm, {w:.0f} kg: {limit}; "
+                    f"the most loaded layer uses {tight:.0%} of its strength.")
+    return "\n".join(rows)
 
 
 # --------------------------------------------------------------------------- header
@@ -373,6 +431,11 @@ if S.view == "build" and pallets:
             elif i < len(stack) - 1: go("build", bs=i + 1)
             else: go("build", bp=p + 1, bs=0)
             st.rerun()
+    with left, st.expander("Why is this layer here?"):
+        for line in why_layer(stack, i):
+            st.markdown(f"- {line}")
+        st.caption("The planner tried about 3,000 stacking orders and kept the best one that passes every check; "
+                   "it does not use a 'heaviest at the bottom' rule.")
     with right, st.container(border=True):
         t3d, t2d = st.tabs(["🧊 3D", "Side view"])
         with t3d:
@@ -552,6 +615,9 @@ with right:
         st.dataframe(summary, hide_index=True, width="stretch")
         with st.expander("All steps"):
             st.dataframe(df, hide_index=True, width="stretch")
+        with st.expander("Why are the boxes stacked like this?"):
+            st.markdown(WHY_GENERAL)
+            st.markdown("**In this plan:**\n\n" + why_plan(pallets))
         c1, c2, c3 = st.columns(3)
         if c1.button("Start building ▸", type="primary", width="stretch"):
             go("build", bp=0, bs=0); st.rerun()
