@@ -39,12 +39,12 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v6 (green switches and buttons)"
+APP_VERSION = "28 Nov 2026, v7 (tutorial, colour legend)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
 for k, v in dict(result=None, escalations=[], text=EXAMPLES["Ordinary order"], view="overview",
-                 bp=0, bs=0).items():
+                 bp=0, bs=0, tutorial="show", tut_step=0).items():
     S.setdefault(k, v)
 
 st.markdown("""<style>
@@ -191,6 +191,75 @@ def go(view, **kw):
         S[k] = v
 
 
+# --------------------------------------------------------------------------- tutorial and legend
+BOX_NUMBERS = ("**Box numbers** (1 to 50) are product codes from our box data: each number is one type of "
+               "carton with its own size, weight and strength. At BE Fresh they would be your article numbers.")
+COLOUR_MEANING = ("**Colours** only tell box types apart: every box number gets its own colour in this plan, so you can "
+                  "spot the same product across pallets. A colour does not mean heavy, light or fragile. Only the "
+                  "**edges** carry a warning: orange = the layer carries more than 90% of its strength, red = too much.")
+TUTORIAL = [
+    ("👋 Welcome", "This app helps you build **mixed pallets**: it tells you which boxes go on which pallet, in which "
+     "order, and checks that nothing gets crushed and no pallet is too high or too heavy.\n\n"
+     "**You stay in charge.** If something on the floor looks different from the screen, trust your eyes and ask your shift lead."),
+    ("✍️ 1. Type the order", "Type or paste the order in the **Order** box, in Dutch or English, for example "
+     "`box 43 x 69, box 49 x 31`. Numbers in words (\"thirty-one\", \"twaalf\") are fine.\n\n"
+     "Then tap **Make plan**. Want to try first? Pick something under **Choose an example**."),
+    ("🔎 2. Check before building", "The app shows how it **read your order**. Compare it with your pick list.\n\n"
+     "If something is missing or unclear (an unknown box, no number of boxes), the app **asks you a question** instead "
+     "of guessing: correct the message and tap **Make plan** again."),
+    ("🎨 3. Read the plan", "Each **column** is one pallet; each **block** is one layer, **bottom first**.\n\n"
+     "A label like **3 · 12× box 43** means: *step 3, put 12 boxes of box type 43*.\n\n"
+     + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top, with nothing on it.\n\n" + BOX_NUMBERS),
+    ("🧱 4. Build it step by step", "Tap **Start building**. The app shows **one layer at a time**: how many boxes, "
+     "which box, which way round, and how much weight will rest on it later.\n\n"
+     "Place the layer, then tap **Done, next step**. The drawing on the right highlights where you are."),
+    ("⚠️ 5. When something is wrong", "Wet or dented boxes, a fallen pallet, a broken forklift: tap **⚠️ Problem on the "
+     "floor** and **call or radio your shift lead**. The app writes a note but **does not contact anyone itself**.\n\n"
+     "Need a different stacking order? Use **Change the plan**: every change is checked, and an unsafe one can only "
+     "go ahead through your shift lead.\n\nYou can open this tutorial again any time with **❓ How to use**."),
+]
+
+
+def _tutorial_dismissed():
+    S.tutorial = "done"
+
+
+@st.dialog("How to use the Pallet Optimizer", width="large", on_dismiss=_tutorial_dismissed)
+def tutorial():
+    i = S.tut_step
+    title, body = TUTORIAL[i]
+    st.progress((i + 1) / len(TUTORIAL), text=f"Step {i + 1} of {len(TUTORIAL)}")
+    st.subheader(title)
+    st.markdown(body)
+    b1, b2, b3 = st.columns([1, 1, 1.4])
+    if b1.button("← Back", disabled=i == 0, width="stretch"):
+        S.tut_step = i - 1; st.rerun()
+    if b2.button("Skip tutorial", width="stretch"):
+        S.tutorial, S.tut_step = "done", 0; st.rerun()
+    last = i == len(TUTORIAL) - 1
+    if b3.button("Start using the app ✓" if last else "Next →", type="primary", width="stretch"):
+        if last:
+            S.tutorial, S.tut_step = "done", 0
+        else:
+            S.tut_step = i + 1
+        st.rerun()
+
+
+def legend(pallets):
+    """Colour swatch, box number and what that box is, for the box types in this plan."""
+    col = colours(pallets)
+    items = []
+    for b, c in col.items():
+        x = BOXES.loc[b]
+        items.append(f'<span style="display:inline-block;margin:0 14px 6px 0;white-space:nowrap">'
+                     f'<span class="sw" style="background:{c}"></span><b>box {b}</b> · '
+                     f'{x.Length:.0f}×{x.Width:.0f}×{x.Height:.0f} mm · {x.Weight:g} kg</span>')
+    st.markdown('<div style="font-size:.85rem;line-height:1.4">' + "".join(items) + "</div>", unsafe_allow_html=True)
+    with st.expander("What do the colours, labels and box numbers mean?"):
+        st.markdown("A label like **3 · 12× box 43** means *step 3 (counted from the bottom), 12 boxes of box type 43*.\n\n"
+                    + COLOUR_MEANING + "\n\nA **narrower block** is a half layer: it always goes on top.\n\n" + BOX_NUMBERS)
+
+
 # --------------------------------------------------------------------------- header
 client, model = get_client()
 NIGHT_CSS = """<style>
@@ -229,6 +298,10 @@ with h3:
     if st.button("⚠️ Problem on the floor", type="secondary", width="stretch",
                  help="Wet or damaged boxes, an accident or broken equipment"):
         escalate("Picker reported a problem on the floor", "picker")
+    if st.button("❓ How to use", type="tertiary", width="stretch"):
+        S.tutorial, S.tut_step = "show", 0
+if S.tutorial == "show":
+    tutorial()
 st.markdown(f'<div style="font-size:.72rem;color:#9aa1ab;margin-top:-.4rem">App version: {APP_VERSION}</div>', unsafe_allow_html=True)
 if not use_live:
     st.caption("Demo mode: the order is read by fixed text rules, which do not understand numbers in words, "
@@ -300,6 +373,7 @@ if S.view == "build" and pallets:
     with right, st.container(border=True):
         st.markdown(pallet_svg(pallets, only=p, highlight=i, col_w=170, height=560), unsafe_allow_html=True)
         st.caption("Current layer highlighted")
+        legend(pallets)
     b1, b2, _ = st.columns([1, 1, 3])
     if b1.button("Show whole plan", width="stretch"):
         go("overview"); st.rerun()
@@ -448,6 +522,7 @@ with right:
 
     with st.container(border=True):
         st.markdown(pallet_svg(pallets), unsafe_allow_html=True)
+        legend(pallets)
     with st.container(border=True):
         col = colours(pallets)
         df = steps_table(pallets)
