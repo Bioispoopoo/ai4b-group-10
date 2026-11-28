@@ -39,7 +39,7 @@ ASSUMPTIONS = (f"Assumed limits, not confirmed by BE Fresh: Euro pallet {PALLET_
                f"max {MAX_LOAD_HEIGHT} mm of goods, max {MAX_LOAD_WEIGHT} kg, one box type per layer, "
                "a half layer only on top. Box sizes, weights and strength come from the DPLP data "
                "(a food and beverage distributor), not from BE Fresh's own products.")
-APP_VERSION = "28 Nov 2026, v4 (drawing sized for iPad)"
+APP_VERSION = "28 Nov 2026, v5 (finds a newly added key)"
 PALETTE = ["#3b6fd4", "#2a9d8f", "#e09f3e", "#8e6bbf", "#d1495b", "#5c946e", "#6b7a8f", "#c77d3a"]
 
 S = st.session_state
@@ -62,7 +62,19 @@ st.markdown("""<style>
 
 # --------------------------------------------------------------------------- helpers
 @st.cache_resource
+def _cached_client():
+    return _load_client()
+
+
 def get_client():
+    """Remember a working client, but never remember 'no key': a key added later is found on the next load."""
+    client, model = _cached_client()
+    if client is None:
+        _cached_client.clear()
+    return client, model
+
+
+def _load_client():
     # On Streamlit Cloud the key is set under Settings > Secrets; copy those values into the
     # environment, where app/agent.py looks for them (locally it reads .env instead).
     try:
