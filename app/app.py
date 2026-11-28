@@ -186,9 +186,9 @@ NIGHT_CSS = """<style>
 [data-testid="stMetricDelta"] {background:#173a2a !important} [data-testid="stMetricDelta"] * {color:#7ee2a8 !important}
 .bar {background:#2c333f}
 </style>"""
-h1, h0, h2, h3 = st.columns([4.6, 1.5, 2.1, 2.4], vertical_alignment="center")
+h1, h0, h2, h3 = st.columns([3.8, 1.7, 1.7, 2.8], vertical_alignment="center")
 with h0:
-    night = st.toggle("🌙 Night mode", key="night")
+    night = st.toggle("🌙 Night", key="night")
 if night:
     st.markdown(NIGHT_CSS, unsafe_allow_html=True)
 with h1:
@@ -198,7 +198,7 @@ with h1:
     st.markdown(f'<span style="font-size:1.6rem;font-weight:700">📦 Pallet Optimizer</span>&nbsp;&nbsp;{pill}',
                 unsafe_allow_html=True)
 with h2:
-    use_live = st.toggle("Use the language model", value=live_ok, disabled=not live_ok,
+    use_live = st.toggle("🤖 Live AI", value=live_ok, disabled=not live_ok,
                          help=None if live_ok else "Add an API key to .env to use the model (see README).")
 with h3:
     if st.button("⚠️ Problem on the floor", type="secondary", width="stretch",
