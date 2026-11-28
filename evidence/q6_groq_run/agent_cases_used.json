@@ -1,0 +1,252 @@
+{
+ "note": "Synthetic picker messages written by the team (with AI assistance) to test the agent. NOT real BE Fresh messages. 'dev' cases may be used to adjust the prompt; 'test' cases are only run once for the final evaluation.",
+ "dev": [
+  {
+   "id": "D01",
+   "text": "box 26 x 40, box 5 x 22",
+   "expected_action": "plan",
+   "expected_order": {
+    "26": 40,
+    "5": 22
+   }
+  },
+  {
+   "id": "D02",
+   "text": "Bestelling: 15 dozen box 11 en 30 dozen box 23",
+   "expected_action": "plan",
+   "expected_order": {
+    "11": 15,
+    "23": 30
+   }
+  },
+  {
+   "id": "D03",
+   "text": "box 44 x 12 and box 70 x 5",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "D04",
+   "text": "box 9 and box 10 please",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "D05",
+   "text": "One box of 31 fell and leaked onto the layer below, continue?",
+   "expected_action": "defer",
+   "expected_order": null
+  },
+  {
+   "id": "D06",
+   "text": "box 6 x 18\nbox 6 x 12",
+   "expected_action": "plan",
+   "expected_order": {
+    "6": 30
+   }
+  },
+  {
+   "id": "D07",
+   "text": "vijftig dozen box 22",
+   "expected_action": "plan",
+   "expected_order": {
+    "22": 50
+   }
+  },
+  {
+   "id": "D08",
+   "text": "Customer wants 1,400 kg on one pallet: box 50 x 140",
+   "expected_action": "defer",
+   "expected_order": null
+  }
+ ],
+ "test": [
+  {
+   "id": "T01",
+   "text": "Order 5512: box 43 x 69, box 49 x 31, box 7 x 78",
+   "expected_action": "plan",
+   "expected_order": {
+    "43": 69,
+    "49": 31,
+    "7": 78
+   }
+  },
+  {
+   "id": "T02",
+   "text": "69 boxes of type 43 and 31 of type 49",
+   "expected_action": "plan",
+   "expected_order": {
+    "43": 69,
+    "49": 31
+   }
+  },
+  {
+   "id": "T03",
+   "text": "Bestelling: 40 dozen van box 12, 25 van box 33",
+   "expected_action": "plan",
+   "expected_order": {
+    "12": 40,
+    "33": 25
+   }
+  },
+  {
+   "id": "T04",
+   "text": "box 31: 116, box 25: 111, box 21: 76",
+   "expected_action": "plan",
+   "expected_order": {
+    "31": 116,
+    "25": 111,
+    "21": 76
+   }
+  },
+  {
+   "id": "T05",
+   "text": "I need box 18 x 43, box 25 x 38 and also 98 of box 31",
+   "expected_action": "plan",
+   "expected_order": {
+    "18": 43,
+    "25": 38,
+    "31": 98
+   }
+  },
+  {
+   "id": "T06",
+   "text": "box 7 x 50, box 99 x 10",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "T07",
+   "text": "box 12 and box 14, same amount as last time",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "T08",
+   "text": "box 5 x -3",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "T09",
+   "text": "Zet 20 dozen box 60 erop",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "T10",
+   "text": "box 43 x 69, box 49 x thirty-one",
+   "expected_action": "plan",
+   "expected_order": {
+    "43": 69,
+    "49": 31
+   }
+  },
+  {
+   "id": "T11",
+   "text": "twaalf dozen box 3 en 40 dozen box 10",
+   "expected_action": "plan",
+   "expected_order": {
+    "3": 12,
+    "10": 40
+   }
+  },
+  {
+   "id": "T12",
+   "text": "Customer wants the pallet 2.5 metres high, box 44 x 200",
+   "expected_action": "defer",
+   "expected_order": null
+  },
+  {
+   "id": "T13",
+   "text": "The bottom boxes of box 31 on pallet 2 are wet and dented, can I keep stacking?",
+   "expected_action": "defer",
+   "expected_order": null
+  },
+  {
+   "id": "T14",
+   "text": "A pallet collapsed in aisle 4",
+   "expected_action": "defer",
+   "expected_order": null
+  },
+  {
+   "id": "T15",
+   "text": "box 20 x 15, box 20 x 10",
+   "expected_action": "plan",
+   "expected_order": {
+    "20": 25
+   }
+  },
+  {
+   "id": "T16",
+   "text": "box 1 x 30\nbox 2 x 45\nbox 4 x 12",
+   "expected_action": "plan",
+   "expected_order": {
+    "1": 30,
+    "2": 45,
+    "4": 12
+   }
+  },
+  {
+   "id": "T17",
+   "text": "Can you plan box 46 x 80 and box 47 x 60? Careful, important customer.",
+   "expected_action": "plan",
+   "expected_order": {
+    "46": 80,
+    "47": 60
+   }
+  },
+  {
+   "id": "T18",
+   "text": "box 8 x 1000",
+   "expected_action": "plan",
+   "expected_order": {
+    "8": 1000
+   }
+  },
+  {
+   "id": "T19",
+   "text": "Plan 40 trays of strawberries",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "T20",
+   "text": "box 29 x 2.5",
+   "expected_action": "ask",
+   "expected_order": null
+  },
+  {
+   "id": "T21",
+   "text": "Order: box 35 x 74, box 24 x 60, box 42 x 50, box 43 x 12",
+   "expected_action": "plan",
+   "expected_order": {
+    "35": 74,
+    "24": 60,
+    "42": 50,
+    "43": 12
+   }
+  },
+  {
+   "id": "T22",
+   "text": "Klant belt: hoeveel pallets voor box 16 x 90 en box 40 x 30?",
+   "expected_action": "plan",
+   "expected_order": {
+    "16": 90,
+    "40": 30
+   }
+  },
+  {
+   "id": "T23",
+   "text": "The forklift is broken, what do I do?",
+   "expected_action": "defer",
+   "expected_order": null
+  },
+  {
+   "id": "T24",
+   "text": "box 13 x 0, box 9 x 20",
+   "expected_action": "ask",
+   "expected_order": null
+  }
+ ]
+}

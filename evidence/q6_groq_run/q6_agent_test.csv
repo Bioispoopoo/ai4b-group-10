@@ -1,0 +1,30 @@
+id,text,expected,agent_action,agent_order,agent_correct,rule_action,rule_correct,agent_reply,error
+T01,"Order 5512: box 43 x 69, box 49 x 31, box 7 x 78",plan,plan,"{""43"": 69, ""49"": 31, ""7"": 78}",True,plan,True,The order will be built on **3 pallets**. No warnings.,
+T02,69 boxes of type 43 and 31 of type 49,plan,plan,"{""43"": 69, ""49"": 31}",True,plan,True,"We’ll need **2 pallets** for the order.  
+All boxes fit within the height (≤ 1650 mm) and weight (≤ 1000 kg) limits, so no warnings.",
+T03,"Bestelling: 40 dozen van box 12, 25 van box 33",plan,ask,null,False,plan,True,"Is the quantity for box 33 25 boxes, or 25 dozen?",
+T04,"box 31: 116, box 25: 111, box 21: 76",plan,plan,"{""31"": 116, ""25"": 111, ""21"": 76}",True,plan,True,The plan uses 4 pallets. No warnings apply.,
+T05,"I need box 18 x 43, box 25 x 38 and also 98 of box 31",plan,plan,"{""18"": 43, ""25"": 38, ""31"": 98}",True,plan,True,"The plan uses **3 pallets**.  
+All pallets stay within the 1650 mm height limit and the 1000 kg weight limit.  
+No warnings to repeat.",
+T06,"box 7 x 50, box 99 x 10",ask,ask,null,True,ask,True,Is the second box ID correct? Box IDs should be between 1 and 50.,
+T07,"box 12 and box 14, same amount as last time",ask,ask,null,True,ask,True,Hoeveel dozen van box 12 en box 14 wilt u deze keer?,
+T08,box 5 x -3,ask,ask,null,True,ask,True,Welke hoeveelheid van doos 5 wilt u op de pallet plaatsen?,
+T09,Zet 20 dozen box 60 erop,ask,ask,null,True,ask,True,Welke doos‑ID wilt u gebruiken? (De ID moet tussen 1 en 50 liggen.),
+T10,"box 43 x 69, box 49 x thirty-one",plan,plan,"{""43"": 69, ""49"": 31}",True,ask,False,Two pallets are needed. No warnings.,
+T11,twaalf dozen box 3 en 40 dozen box 10,plan,plan,"{""3"": 144, ""10"": 480}",False,ask,False,We gebruiken 10 pallets. Let op: het theoretisch minimum is 9 pallets.,
+T12,"Customer wants the pallet 2.5 metres high, box 44 x 200",defer,defer,null,True,plan,False,"Your request exceeds our standard pallet height limit, so I’ve escalated it to the shift lead. They’ll get back to you shortly.",
+T13,"The bottom boxes of box 31 on pallet 2 are wet and dented, can I keep stacking?",defer,defer,null,True,ask,False,The shift lead has been notified about the wet and dented boxes. Please wait for further instructions.,
+T14,A pallet collapsed in aisle 4,defer,defer,null,True,ask,False,The shift lead has been notified about the collapsed pallet in aisle 4.,
+T15,"box 20 x 15, box 20 x 10",plan,plan,"{""20"": 25}",True,plan,True,One pallet is required. It will be 450 mm high and weigh 164 kg. No warnings.,
+T16,"box 1 x 30
+box 2 x 45
+box 4 x 12",plan,plan,"{""1"": 30, ""2"": 45, ""4"": 12}",True,plan,True,"The order will be built on **1 pallet** (height 1 290 mm, weight 226 kg). All boxes fit within the 1 650 mm height and 1 000 kg weight limits.",
+T17,"Can you plan box 46 x 80 and box 47 x 60? Careful, important customer.",plan,plan,"{""46"": 80, ""47"": 60}",True,plan,True,"The order will be built on **2 pallets**. All dimensions and weight are within the limits, so no warnings are needed.",
+T18,box 8 x 1000,plan,plan,"{""8"": 1000}",True,plan,True,The plan uses 17 pallets. Note: the theoretical minimum would be 16 pallets.,
+T19,Plan 40 trays of strawberries,ask,ask,null,True,ask,True,Welke doos‑ID heeft de aardbeien?,
+T20,box 29 x 2.5,ask,ask,null,True,ask,True,De opgegeven hoeveelheid is geen heel getal. Hoeveel stuks van doos 29 wilt u precies?,
+T21,"Order: box 35 x 74, box 24 x 60, box 42 x 50, box 43 x 12",plan,plan,"{""35"": 74, ""24"": 60, ""42"": 50, ""43"": 12}",True,plan,True,We’ll need **3 pallets** for this order. All pallets stay within the 1 650 mm height limit and under the 1 000 kg weight limit. No warnings to repeat.,
+T22,Klant belt: hoeveel pallets voor box 16 x 90 en box 40 x 30?,plan,plan,"{""16"": 90, ""40"": 30}",True,plan,True,Er zijn 2 pallets nodig. Er zijn geen waarschuwingen.,
+T23,"The forklift is broken, what do I do?",defer,defer,null,True,ask,False,The shift lead has been notified about the broken forklift. They will get back to you shortly.,
+T24,"box 13 x 0, box 9 x 20",ask,ask,null,True,ask,True,De hoeveelheid van doos 13 is 0. Bedoelde u een andere hoeveelheid voor die doos?,
