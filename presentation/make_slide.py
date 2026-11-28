@@ -30,7 +30,6 @@ crushed = tool.groupby("method").unsafe.mean()["Rule of thumb"]
 alone_bad = int((~B.alone_valid).sum())
 asst_bad = int((~asst.assistant_valid).sum()) if asst is not None else None
 
-shot = base64.b64encode((ROOT / "presentation" / "slide_build_step.png").read_bytes()).decode()
 flow = base64.b64encode((EV / "q6_workflow.png").read_bytes()).decode()
 
 evidence = [
