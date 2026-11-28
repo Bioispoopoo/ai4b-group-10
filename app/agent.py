@@ -45,7 +45,9 @@ def load_env():
 
 def get_client():
     load_env()
-    name = os.environ.get("LLM_PROVIDER", "groq").lower()
+    name = os.environ.get("LLM_PROVIDER", "").strip().lower()
+    if name not in PROVIDERS:   # not set: use the first provider whose key is present
+        name = next((n for n, q in PROVIDERS.items() if os.environ.get(q["key"])), "groq")
     p = PROVIDERS[name]
     key = os.environ.get(p["key"])
     if not key:

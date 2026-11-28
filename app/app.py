@@ -14,6 +14,7 @@ Screens: an overview (order, checks, pallet drawing, table), a step-by-step buil
 import base64
 import datetime
 import html
+import os
 import time
 
 import pandas as pd
@@ -61,6 +62,14 @@ st.markdown("""<style>
 # --------------------------------------------------------------------------- helpers
 @st.cache_resource
 def get_client():
+    # On Streamlit Cloud the key is set under Settings > Secrets; copy those values into the
+    # environment, where app/agent.py looks for them (locally it reads .env instead).
+    try:
+        for k, v in st.secrets.items():
+            if isinstance(v, str):
+                os.environ.setdefault(k, v)
+    except Exception:  # no secrets file: local run
+        pass
     return agent.get_client()
 
 
@@ -98,11 +107,13 @@ def stack_problems(stack):
 
 
 def pallet_svg(pallets, only=None, highlight=None, col_w=150, height=300):
-    """The drawing as an <img> tag (Streamlit strips inline SVG)."""
+    """The drawing as an <img> tag (Streamlit strips inline SVG).
+    One pallet is tall and narrow, so it is sized by height to fill its box; several are sized by width."""
     svg = _pallet_svg(pallets, only, highlight, col_w, height, S.get("night", False))
     b64 = base64.b64encode(svg.encode()).decode()
-    return (f'<img src="data:image/svg+xml;base64,{b64}" style="width:100%;max-height:{height + 20}px" '
-            f'alt="Side view of the pallets, layer by layer">')
+    size = (f"display:block;margin:0 auto;height:{height}px;max-width:100%" if only is not None
+            else f"width:100%;max-height:{height + 20}px")
+    return f'<img src="data:image/svg+xml;base64,{b64}" style="{size}" alt="Side view of the pallets, layer by layer">'
 
 
 def _pallet_svg(pallets, only, highlight, col_w, height, night):
@@ -272,7 +283,7 @@ if S.view == "build" and pallets:
             else: go("build", bp=p + 1, bs=0)
             st.rerun()
     with right, st.container(border=True):
-        st.markdown(pallet_svg(pallets, only=p, highlight=i, col_w=170, height=380), unsafe_allow_html=True)
+        st.markdown(pallet_svg(pallets, only=p, highlight=i, col_w=170, height=560), unsafe_allow_html=True)
         st.caption("Current layer highlighted")
     b1, b2, _ = st.columns([1, 1, 3])
     if b1.button("Show whole plan", width="stretch"):
