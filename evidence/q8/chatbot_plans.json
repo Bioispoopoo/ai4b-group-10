@@ -1,0 +1,9 @@
+{
+  "_note": "Final plans of the ordinary chatbot in the two user tests, transcribed from the screenshots in evidence/q8/chatbot_answers/ (bottom layer first). Each layer is [box_id, number_of_boxes]. The chatbot showed a Google 'G' logo; the exact product was not recorded.",
+  "T1_orderY": {"order": "box 48 x 24, box 30 x 25, box 3 x 43",
+                "pallets": [[[48, 12], [48, 12], [30, 9], [30, 9], [30, 7]],
+                            [[3, 9], [3, 9], [3, 9], [3, 9], [3, 7]]]},
+  "T2_orderX": {"order": "box 20 x 10, box 33 x 63, box 30 x 55",
+                "pallets": [[[33, 21], [33, 21], [33, 21], [30, 9], [30, 9], [30, 9], [20, 10]],
+                            [[30, 9], [30, 9], [30, 9], [30, 1]]]}
+}
