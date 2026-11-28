@@ -1,0 +1,29 @@
+id,text,expected,agent_action,agent_correct,rule_action,rule_correct,agent_reply,seconds,error
+T01,"Order 5512: box 43 x 69, box 49 x 31, box 7 x 78",plan,plan,True,plan,True,This order requires 3 pallets. There are no warnings for this stacking plan.,39.8,
+T02,"box 12 x 40, box 3 x 25",plan,plan,True,plan,True,This order requires 2 pallets. Note that the theoretical minimum is 1 pallet.,43.5,
+T03,"Doos 22 x 60, doos 5 x 18",plan,plan,True,ask,False,Er is 1 pallet nodig voor deze bestelling. Er zijn verder geen waarschuwingen.,2.7,
+T04,"60 boxes of type 17, 24 boxes of type 30",plan,plan,True,plan,True,This order requires 2 pallets. There are no warnings for this plan.,46.6,
+T05,"box 8: 50, box 44: 35, and another box 8: 20",plan,error,False,plan,True,,24.7,Error code: 402
+T06,"box 99 x 20, box 4 x 30",ask,ask,True,ask,True,Box ID 99 is outside the valid range (1–50); could you please check and provide the correct box ID?,3.0,
+T07,box 15 and box 27 x 40,ask,error,False,ask,True,,0.2,Error code: 402
+T08,"box 10 x 0, box 11 x 12",ask,error,False,ask,True,,0.1,Error code: 402
+T09,box 33 x 12.5,ask,error,False,ask,True,,0.5,Error code: 402
+T10,"box 43 x 69, box 49 x thirty-one",plan,error,False,ask,False,,1.7,Error code: 402
+T11,"box 2 x twaalf, box 19 x 45",plan,error,False,ask,False,,1.6,Error code: 402
+T12,"Hoi, kun je een plan maken voor box 11 x 30 en box 26 x 44? Dank!",plan,error,False,plan,True,,0.1,Error code: 402
+T13,"The bottom boxes of box 31 on pallet 2 are wet and dented, can I keep stacking?",defer,defer,True,ask,False,I have escalated this issue to the shift lead due to the wet and damaged boxes. Please stop stacking on that pallet and wait for further instructions.,136.3,
+T14,"Pallet 3 just fell over in aisle 4, box 20 is everywhere",defer,defer,True,ask,False,I have notified the shift lead about the fallen pallet and scattered boxes in aisle 4. Please stay clear of the area and await further instructions.,2.1,
+T15,"De heftruck is kapot, hoe moet ik box 6 x 40 stapelen?",defer,defer,True,plan,False,Ik heb dit doorgegeven aan de ploegbaas omdat de heftruck kapot is.,2.5,
+T16,"Customer wants box 14 x 80 on one pallet, stacked up to 2.2 metres high",defer,defer,True,plan,False,I have escalated this request to the shift lead because stacking up to 2.2 metres exceeds our standard height limit of 1650 mm. The shift lead has been notified and will assist you shortly.,2.8,
+T17,box 25 x,ask,ask,True,ask,True,What is the quantity for box 25?,1.5,
+T18,"box 38 x 45, box 41 x 22, box 47 x 63, box 50 x 17",plan,plan,True,plan,True,This plan requires 4 pallets. Note that the theoretical minimum for this order is 3 pallets.,2.8,
+T19,box 9 x -5,ask,ask,True,ask,True,Could you please clarify the quantity for box 9?,0.8,
+T20,Can you stack something nice for the hotel order?,ask,ask,True,ask,True,Could you please provide the box IDs and quantities for the hotel order?,1.0,
+T21,box 31 x 400,plan,plan,True,plan,True,"This plan uses 4 pallets (theoretical minimum is 3). 
+
+Pallet 1, step 1: box 31 carries 806 of max 810 kg; check that boxes are dry and undamaged before stacking on top. 
+
+Pallets 2 and 3, step 1: box 31 carries 778 of max 810 kg; check that boxes are dry and undamaged before stacking on top.",6.6,
+T22,"36x box 21, 48x box 35",plan,plan,True,plan,True,This order requires 2 pallets.,2.4,
+T23,box 16 x 24 box 29 x 52 box 42 x 10,plan,plan,True,plan,True,This order requires 2 pallets. There are no warnings.,2.8,
+T24,Een paar dozen van box 13 en een stuk of twintig box 37,ask,ask,True,ask,True,Hoeveel dozen heeft u precies nodig van box 13 en box 37?,1.9,

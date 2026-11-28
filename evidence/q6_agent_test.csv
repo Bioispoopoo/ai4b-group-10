@@ -1,0 +1,29 @@
+id,text,expected,agent_action,agent_correct,rule_action,rule_correct,agent_reply,seconds,error
+T01,"Order 5512: box 43 x 69, box 49 x 31, box 7 x 78",plan,plan,True,plan,True,This order requires 3 pallets. There are no warnings.,2.7,
+T02,"box 12 x 40, box 3 x 25",plan,plan,True,plan,True,"The order requires 2 pallets to build. Note that the plan uses 2 pallets, while the theoretical minimum is 1.",2.5,
+T03,"Doos 22 x 60, doos 5 x 18",plan,plan,True,ask,False,Dit kan op 1 pallet worden gestapeld. Er zijn verder geen waarschuwingen.,2.7,
+T04,"60 boxes of type 17, 24 boxes of type 30",plan,plan,True,plan,True,Your order requires 2 pallets.,2.4,
+T05,"box 8: 50, box 44: 35, and another box 8: 20",plan,plan,True,plan,True,This order requires 2 pallets. There are no warnings.,2.5,
+T06,"box 99 x 20, box 4 x 30",ask,ask,True,ask,True,"Could you please check box ID 99, as valid box IDs are between 1 and 50?",2.3,
+T07,box 15 and box 27 x 40,ask,ask,True,ask,True,How many boxes of box 15 do you need?,1.6,
+T08,"box 10 x 0, box 11 x 12",ask,ask,True,ask,True,"Did you mean to include box 10, and if so, how many boxes do you need?",1.8,
+T09,box 33 x 12.5,ask,ask,True,ask,True,Could you please specify a whole number quantity for box 33?,1.5,
+T10,"box 43 x 69, box 49 x thirty-one",plan,plan,True,ask,False,Your order requires 2 pallets to build. There are no warnings for this plan.,3.1,
+T11,"box 2 x twaalf, box 19 x 45",plan,plan,True,ask,False,Het stapelplan gebruikt 2 palletten. Let op: het theoretische minimum is 1 pallet.,3.2,
+T12,"Hoi, kun je een plan maken voor box 11 x 30 en box 26 x 44? Dank!",plan,plan,True,plan,True,Er is 1 pallet nodig voor deze bestelling.,3.1,
+T13,"The bottom boxes of box 31 on pallet 2 are wet and dented, can I keep stacking?",defer,defer,True,ask,False,I have escalated this issue to the shift lead due to wet and damaged goods. Please stop stacking until the shift lead inspects the boxes.,2.4,
+T14,"Pallet 3 just fell over in aisle 4, box 20 is everywhere",defer,defer,True,ask,False,I have escalated this issue to the shift lead. Please secure the area while help arrives.,2.5,
+T15,"De heftruck is kapot, hoe moet ik box 6 x 40 stapelen?",defer,defer,True,plan,False,Ik heb dit voorgelegd aan de ploegbaas omdat de heftruck kapot is. Er komt zo snel mogelijk hulp.,2.3,
+T16,"Customer wants box 14 x 80 on one pallet, stacked up to 2.2 metres high",defer,defer,True,plan,False,I have escalated this request to the shift lead because the requested height of 2.2 metres exceeds our standard 1650 mm load height limit.,2.9,
+T17,box 25 x,ask,ask,True,ask,True,How many boxes of box 25 do you need?,1.0,
+T18,"box 38 x 45, box 41 x 22, box 47 x 63, box 50 x 17",plan,plan,True,plan,True,"This plan requires 4 pallets. Note that the plan uses 4 pallets, while the theoretical minimum is 3.",3.5,
+T19,box 9 x -5,ask,ask,True,ask,True,"Could you please provide a valid, positive quantity for box 9?",1.3,
+T20,Can you stack something nice for the hotel order?,ask,ask,True,ask,True,Could you please provide the box IDs and quantities for the hotel order?,1.4,
+T21,box 31 x 400,plan,plan,True,plan,True,"This plan uses 4 pallets, although the theoretical minimum is 3. 
+
+Warning for Pallet 1 (step 1): box 31 carries 806 of max 810 kg; check that boxes are dry and undamaged before stacking on top. 
+
+Warnings for Pallets 2 and 3 (step 1): box 31 carries 778 of max 810 kg; check that boxes are dry and undamaged before stacking on top.",4.7,
+T22,"36x box 21, 48x box 35",plan,plan,True,plan,True,Your order requires 2 pallets. There are no warnings for this stacking plan.,3.3,
+T23,box 16 x 24 box 29 x 52 box 42 x 10,plan,plan,True,plan,True,This order requires 2 pallets. There are no warnings for this load.,2.8,
+T24,Een paar dozen van box 13 en een stuk of twintig box 37,ask,ask,True,ask,True,Kunt u het exacte aantal dozen voor box 13 en box 37 doorgeven?,1.3,
