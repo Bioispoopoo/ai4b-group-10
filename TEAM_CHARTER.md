@@ -1,18 +1,30 @@
 # Team charter
 
-Agreed on: [date]. Members: [A], [B], [C].
+Agreed on 10 November 2026 and submitted to the instructor before S05 (the submitted copy also contains our student numbers and university emails, which we keep out of the repository).
 
-| Member | Agreed responsibilities and expected work |
+| Member | GitHub username |
 | --- | --- |
-| A | |
-| B | |
-| C | |
+| Issei Crowley | Bioispoopoo |
+| Christian Mitev | chrismi765 |
+| Gianno Fa | GiannoFa |
 
-- **Communication:** [channel, when you check it, and agreed response expectations]
-- **Coordination and review:** [how you agree work, avoid conflicting edits and review handovers]
-- **Deadlines:** [shared milestones; keep question-specific tasks and deadlines in Q11]
-- **If a commitment is missed:** [how you contact each other, agree a new deadline or reassign work, and raise repeated failures with the instructor]
+## Goals and plan
 
-Keep the dated allocation of work and credit in Q11 of [FINAL_ANSWER.ipynb](FINAL_ANSWER.ipynb). All members review updates; record disagreements and reasons. Record missed commitments and follow-up in the existing TRACE records as specified in the brief. Share sensitive personal explanations directly with the instructor.
+We would like to achieve a result that we are happy with. Each of us can commit a couple of hours per week.
 
-When you change this agreement, record what changed, when and who agreed, with a link to the relevant record.
+## Working together
+
+We will split the tasks, and will meet online to discuss what each of us has done. Together we will review the results.
+
+## Keeping in touch
+
+- **Coordinator:** Christian Mitev
+- **Channel:** WhatsApp
+- **Reply within:** 30 minutes
+
+## If someone does not respond
+
+- **Follow-up deadline:** 12 hours
+- **How we adjust the work:** the person who does not respond needs to compensate for the time not responding and has to do more work.
+
+We have discussed and agreed to this charter.
