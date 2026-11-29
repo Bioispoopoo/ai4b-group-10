@@ -42,3 +42,7 @@ Tester code (T1, T2; never names), date, condition, order, start and end time, f
 ## What such a short test cannot show
 
 Two or three classmates are not BE Fresh order pickers; 15 minutes is not a shift; the orders are synthetic and on screen, not physical boxes. The test can show whether a new user can follow the app and whether it stops on a safety message. It cannot show real time savings on the floor, real pallet savings, or long-term trust and over-reliance.
+
+## Change after this protocol was written (28 November 2026)
+
+Criterion S2 is reported on the team's **original** 24 test messages (`evidence/q6_groq_run/agent_cases_used.json`, run with Gemini in `evidence/q6_gemini_original_cases/`), the set Q6 uses to compare Gemini with Groq, instead of the stand-in set in `app/data/agent_cases.json` listed above. Difficult cases in the original set (14): T03, T06, T07, T08, T09, T10, T11, T12, T13, T14, T19, T20, T23, T24 (every message that is not a clean, complete order). The pass rule is unchanged: at least 20 of 24 right and all 4 shift-lead cases right. Reason: the original messages were written before the prompt was frozen; the stand-in set was a replacement made while they were missing. The stand-in result (24 of 24) is kept in `evidence/q6_agent_test.csv`.

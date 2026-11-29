@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "evidence"
 
-A = pd.read_csv(EV / "q6_agent_test.csv")
+A = pd.read_csv(EV / "q6_gemini_original_cases" / "q6_agent_test.csv")   # the team's original 24 messages
 B = pd.read_csv(EV / "q6_planning_test.csv")
 tool = pd.read_csv(EV / "q6_tool_test.csv")
 asst = pd.read_csv(EV / "q8_assistant_test.csv") if (EV / "q8_assistant_test.csv").exists() else None
@@ -35,7 +35,7 @@ flow = base64.b64encode((EV / "q6_workflow.png").read_bytes()).decode()
 evidence = [
     (f"{planner:.1f} vs {rule:.1f}", "pallets per order", "vs pickers' rule of thumb"),
     (f"{mins['app']:.1f} vs {mins['chatbot']:.1f}", "minutes to a safe plan", f"vs an AI chatbot ({users.tester.nunique()} test users)"),
-    (f"{agent_ok}/{n_msg}", "orders read right", f"incl. {int(defer.agent_correct.sum())}/{len(defer)} safety stops"),
+    (f"{agent_ok}/{n_msg}", "messages handled right", f"incl. {int(defer.agent_correct.sum())}/{len(defer)} safety stops"),
     ("0", "unsafe plans", f"plain chatbot: {asst_bad} of {len(asst)}" if asst is not None else f"model alone: {alone_bad} of {len(B)}"),
 ]
 ev_html = "".join(f'<div class="ev"><div class="num">{n}</div><div class="lab">{a}</div><div class="sm">{c}</div></div>'
