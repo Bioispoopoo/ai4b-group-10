@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "by": "Issei",
+  "scope": "the workshop pair and the instructor",
+  "at": "2026-11-29T15:07:01.340276+00:00",
+  "files": {
+    "evidence.json": "84e7d9b34493c71901dda47746829bb1b17a63080bdb9da26ce3abb1846f487f",
+    "summary.md": "2d566deb617d9f91a5729ef2c4c85a5a34fa19aa60700c1362eb3fb8da7294d2",
+    "coverage.json": "9b90f34195d37c38ebc3f94b5204775363c1c5a7ac70ec98213b039725cb70f2",
+    "checks.jsonl": "595b5fa8292d5f08b420f73d5adab480c9e017fd992f08fe782753da0cb71e5e"
+  },
+  "limit": "Records the caller's disclosure review, not independent acceptance, source permission or authorization to send data elsewhere."
+}

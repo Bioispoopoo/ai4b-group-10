@@ -1,0 +1,21 @@
+{
+  "record_id": "20261129-Issei-slide-app-pallets",
+  "summary_sha256": "2d566deb617d9f91a5729ef2c4c85a5a34fa19aa60700c1362eb3fb8da7294d2",
+  "evidence_sha256": "84e7d9b34493c71901dda47746829bb1b17a63080bdb9da26ce3abb1846f487f",
+  "decisions_sha256": null,
+  "checks_sha256": "595b5fa8292d5f08b420f73d5adab480c9e017fd992f08fe782753da0cb71e5e",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    },
+    {
+      "turn": "T2",
+      "status": "summarized"
+    },
+    {
+      "turn": "T3",
+      "status": "summarized"
+    }
+  ]
+}

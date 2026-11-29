@@ -1,0 +1,59 @@
+{
+  "record_id": "20261129-Issei-slide-app-pallets",
+  "source_sha256": "1c1970b6c939f3f87498a253d575e306034e281dd238679dfadeac5cbc7d8621",
+  "source_rows": 3,
+  "extractor": "scripts/workshop_record.py",
+  "capture": "verbatim, the person's words as said to their agent; not extracted from a transcript",
+  "completeness": "only the words the person chose to record",
+  "transcript_format": "workshop-paste",
+  "execution_agents": [
+    "claude-opus-5-5"
+  ],
+  "execution_agent_basis": "read off the claude-code session's transcript by trace_record.py session",
+  "consent": {
+    "third_party_review": "cleared",
+    "reviewed_by": "Issei",
+    "note": "the named reviewer inspected evidence.json, summary.md and checks.jsonl before finalization"
+  },
+  "turns": [
+    {
+      "id": "T1",
+      "row": 1,
+      "timestamp": "2026-11-29T15:05:50Z",
+      "speaker": "human:issei",
+      "speaker_kind": "human",
+      "text": "Can you change it so that it uses data from the app instead so it is more accurate for the pitch",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "23b2711d411503f945c66404dfe7c1964310c7f2bda6574c805d1cd0aadc021c"
+      }
+    },
+    {
+      "id": "T2",
+      "row": 2,
+      "timestamp": "2026-11-29T15:05:50Z",
+      "speaker": "human:issei",
+      "speaker_kind": "human",
+      "text": "Yes switch it to 6.4 vs 9.7",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "8eaf62bfe2b1b033ff92e32d79a2c609de7b8d46f828bcfcf55630643ccaf294"
+      }
+    },
+    {
+      "id": "T3",
+      "row": 3,
+      "timestamp": "2026-11-29T15:05:50Z",
+      "speaker": "human:issei",
+      "speaker_kind": "human",
+      "text": "and make that push to the repo as well please",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "be4c0c8bac1d62006213045ba8688ebae578994af47dec9c7fd7616203fd4e3e"
+      }
+    }
+  ]
+}

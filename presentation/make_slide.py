@@ -28,12 +28,13 @@ tool_means = tool.groupby("method").pallets.mean()
 planner, rule = tool_means["Planner (tool)"], tool_means["Rule of thumb"]
 crushed = tool.groupby("method").unsafe.mean()["Rule of thumb"]
 alone_bad = int((~B.alone_valid).sum())
+app_pal, app_rule = B.tool_pallets.mean(), B.rule_pallets.mean()   # whole app flow: message -> AI agent -> planner
 asst_bad = int((~asst.assistant_valid).sum()) if asst is not None else None
 
 flow = base64.b64encode((EV / "q6_workflow.png").read_bytes()).decode()
 
 evidence = [
-    (f"{planner:.1f} vs {rule:.1f}", "pallets per order", "vs pickers' rule of thumb"),
+    (f"{app_pal:.1f} vs {app_rule:.1f}", "pallets per order", f"full app vs rule of thumb ({len(B)} test orders)"),
     (f"{mins['app']:.1f} vs {mins['chatbot']:.1f}", "minutes to a safe plan", f"vs an AI chatbot ({users.tester.nunique()} test users)"),
     (f"{agent_ok}/{n_msg}", "messages handled right", f"incl. {int(defer.agent_correct.sum())}/{len(defer)} safety stops"),
     ("0", "unsafe plans", f"plain chatbot: {asst_bad} of {len(asst)}" if asst is not None else f"model alone: {alone_bad} of {len(B)}"),
