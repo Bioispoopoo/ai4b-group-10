@@ -1,0 +1,13 @@
+{
+  "record_id": "20261129-Issei-restore-notebook",
+  "summary_sha256": "6abb143c205568bbb35f46b9243375afc834bdbf06186f80c65e549885279441",
+  "evidence_sha256": "e2fd560cb758a45a98c0e88415a7e84c64781651494918a8e1bf13f77ac618a3",
+  "decisions_sha256": null,
+  "checks_sha256": "4b865ad4be22edadd13b902655af4e2824546da968588e7b28411059d1154103",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    }
+  ]
+}
