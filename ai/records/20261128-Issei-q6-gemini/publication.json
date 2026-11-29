@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "by": "Issei",
+  "scope": "the team and the instructor",
+  "at": "2026-11-29T11:12:03.698951+00:00",
+  "files": {
+    "evidence.json": "3bdacd4373ead6fa39f880ba530c5f382b0ffa3c7b6c508f52a92b40c20f6473",
+    "summary.md": "7d78acab6b7e0903834469e09968d8d53f4fdc539bc879a89fd876266e8ec3f1",
+    "coverage.json": "2aab91f551ab3e66d1f703628c15e109dfabf698e52dd52b62d0e9da9f8fed9c",
+    "checks.jsonl": "93e3bbafab14a58e1135826a02cc5bce0a909b9d91d4ac6610d97533650f888f"
+  },
+  "limit": "Records the caller's disclosure review, not independent acceptance, source permission or authorization to send data elsewhere."
+}

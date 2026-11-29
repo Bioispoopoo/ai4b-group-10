@@ -1,0 +1,59 @@
+{
+  "record_id": "20261128-Issei-q6-gemini",
+  "source_sha256": "435a84e5d92b9e1a7f830e52518049f5d1c742b5e36af8d89c4db9051e77471f",
+  "source_rows": 3,
+  "extractor": "scripts/workshop_record.py",
+  "capture": "verbatim, the person's words as said to their agent; not extracted from a transcript",
+  "completeness": "only the words the person chose to record",
+  "transcript_format": "workshop-paste",
+  "execution_agents": [
+    "claude-opus-5-5"
+  ],
+  "execution_agent_basis": "read off the claude-code session's transcript by trace_record.py session",
+  "consent": {
+    "third_party_review": "cleared",
+    "reviewed_by": "Issei",
+    "note": "the named reviewer inspected evidence.json, summary.md and checks.jsonl before finalization"
+  },
+  "turns": [
+    {
+      "id": "T1",
+      "row": 1,
+      "timestamp": "2026-11-28T18:28:10Z",
+      "speaker": "human:issei",
+      "speaker_kind": "human",
+      "text": "Hi! Could you run the Q6 Gemini test on my original 24 messages? Do it in the course repo (miros-teaching), after you've copied your app over. It takes about 5 minutes.\n\nIn your .env:\n\nLLM_PROVIDER=gemini\nGEMINI_API_KEY=(your key)\nLLM_MODEL=gemini-3.5-flash\n\nThen give your agent this:\n\nSync with GitHub first and tell me what arrived. Then run exactly this, once:\npython app/q6_run_cases.py evidence/q6_groq_run/agent_cases_used.json evidence/q6_gemini_original_cases\nIt runs Chris's original 24 Q6 test messages with Gemini. Don't change the AI instructions (SYSTEM in app/agent.py), the test messages or any existing evidence files, before or after. If it stops, run the same command again; it continues where it stopped. API errors (402/429) are not wrong answers: tell me if any occur. Don't change the Q6 text in FINAL_ANSWER.ipynb; Chris will update it. Show me the SUMMARY it prints, whatever the result. Then make a trace record in my name with workshop_record.py as AGENTS.md says, show it to me before committing, and commit only the new folder evidence/q6_gemini_original_cases, under my name, then push.\n\nPlease send me the SUMMARY afterwards. Thanks!",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "41b8d0d0390640ddf60738e96b904d835c010b956716c0ecf7abedf216055aa9"
+      }
+    },
+    {
+      "id": "T2",
+      "row": 2,
+      "timestamp": "2026-11-28T18:28:10Z",
+      "speaker": "human:issei",
+      "speaker_kind": "human",
+      "text": "Chris uploaded the files, go ahead",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "c0f2bddd84c11a60f806ef9c30e090dc2e03cd57a95f6d43a569c3d448011b94"
+      }
+    },
+    {
+      "id": "T3",
+      "row": 3,
+      "timestamp": "2026-11-28T18:28:10Z",
+      "speaker": "human:issei",
+      "speaker_kind": "human",
+      "text": "yes my name is Issei, make the record",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "fe4a693e0623f4fa1b303a8e9542b816c100b9771c394f904de67b8ab1d81de9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "record_id": "20261128-Issei-q6-gemini",
+  "summary_sha256": "7d78acab6b7e0903834469e09968d8d53f4fdc539bc879a89fd876266e8ec3f1",
+  "evidence_sha256": "3bdacd4373ead6fa39f880ba530c5f382b0ffa3c7b6c508f52a92b40c20f6473",
+  "decisions_sha256": null,
+  "checks_sha256": "93e3bbafab14a58e1135826a02cc5bce0a909b9d91d4ac6610d97533650f888f",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    },
+    {
+      "turn": "T2",
+      "status": "summarized"
+    },
+    {
+      "turn": "T3",
+      "status": "summarized"
+    }
+  ]
+}
