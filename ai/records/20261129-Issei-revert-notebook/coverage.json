@@ -1,0 +1,13 @@
+{
+  "record_id": "20261129-Issei-revert-notebook",
+  "summary_sha256": "63d52fd76449a853b68246ebf646e9de8af95a306a7a4083a79c6bed6cfead6c",
+  "evidence_sha256": "cac40e3268504a423a2d71885a6e6c16646ddf5e3d6a8119fbd67c91eb548d3f",
+  "decisions_sha256": null,
+  "checks_sha256": "3a27d3438e0f1895b6b0352eed4bcb20cc746d9cc8a6bee96b917f901587bc99",
+  "turns": [
+    {
+      "turn": "T1",
+      "status": "summarized"
+    }
+  ]
+}

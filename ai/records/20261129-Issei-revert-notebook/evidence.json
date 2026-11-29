@@ -1,0 +1,33 @@
+{
+  "record_id": "20261129-Issei-revert-notebook",
+  "source_sha256": "33dfd7ec4baa23b4d9d972f45434ad81bbd8e0a33e508534feeb9badd70863b7",
+  "source_rows": 1,
+  "extractor": "scripts/workshop_record.py",
+  "capture": "verbatim, the person's words as said to their agent; not extracted from a transcript",
+  "completeness": "only the words the person chose to record",
+  "transcript_format": "workshop-paste",
+  "execution_agents": [
+    "claude-opus-5-5"
+  ],
+  "execution_agent_basis": "read off the claude-code session's transcript by trace_record.py session",
+  "consent": {
+    "third_party_review": "cleared",
+    "reviewed_by": "Issei",
+    "note": "the named reviewer inspected evidence.json, summary.md and checks.jsonl before finalization"
+  },
+  "turns": [
+    {
+      "id": "T1",
+      "row": 1,
+      "timestamp": "2026-11-29T12:20:17Z",
+      "speaker": "human:issei",
+      "speaker_kind": "human",
+      "text": "I made a change to final answers but it broke it can you revert the changes",
+      "source": {
+        "kind": "chat",
+        "session": "the person's words to their agent, passed verbatim by the agent to workshop_record.py",
+        "text_sha256": "33dfd7ec4baa23b4d9d972f45434ad81bbd8e0a33e508534feeb9badd70863b7"
+      }
+    }
+  ]
+}
